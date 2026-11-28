@@ -1,0 +1,677 @@
+/* MaxiMind — interactions */
+(() => {
+  "use strict";
+
+  /* ======================================================
+     CONFIGURATION — à compléter
+     whatsapp : numéro au format international, sans + ni espaces
+                (ex. "221771234567"). Laissez vide : WhatsApp
+                proposera de choisir le contact.
+     ====================================================== */
+  const CONFIG = {
+    whatsapp: "",
+    academyDate: "2027-01-09T09:00:00Z", // Dakar = UTC+0
+  };
+
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(pointer: fine)").matches;
+  const waLink = (text) =>
+    `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+
+  /* ---------- Année ---------- */
+  $("#year").textContent = new Date().getFullYear();
+
+  /* ---------- Nav : état, masquage, lien actif ---------- */
+  const nav = $("#nav");
+  const progress = $(".scroll-progress");
+  const mobileBar = $(".mobile-bar");
+  let lastY = 0;
+  const onScroll = () => {
+    const y = scrollY;
+    nav.classList.toggle("scrolled", y > 30);
+    nav.classList.toggle("hide", y > lastY && y > 600 && !menuOpen);
+    lastY = y;
+    const h = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+    mobileBar.classList.toggle("show", y > innerHeight * 0.8);
+    updateMethod();
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+
+  const links = $$(".nav-links a");
+  const spy = new IntersectionObserver(
+    (es) =>
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) =>
+          a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id)
+        );
+      }),
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+  ["studio", "creations", "offres", "tarifs", "academie"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+
+  /* ---------- Menu mobile ---------- */
+  const burger = $(".burger");
+  const menu = $("#mobileMenu");
+  let menuOpen = false;
+  const setMenu = (open) => {
+    menuOpen = open;
+    burger.setAttribute("aria-expanded", open);
+    menu.hidden = !open;
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+  burger.addEventListener("click", () => setMenu(!menuOpen));
+  $$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
+
+  /* ---------- Apparitions au défilement ---------- */
+  const io = new IntersectionObserver(
+    (es) =>
+      es.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      }),
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+  );
+  $$(".reveal").forEach((el, i) => {
+    // léger décalage en cascade pour les éléments voisins
+    const sib = [...el.parentElement.children].filter((c) => c.classList.contains("reveal"));
+    el.style.transitionDelay = `${Math.min(sib.indexOf(el), 5) * 70}ms`;
+    io.observe(el);
+  });
+
+  /* ---------- Hero : titre, puces, mots ---------- */
+  requestAnimationFrame(() => $(".hero-title").classList.add("in"));
+  $$(".chip").forEach((c, i) => setTimeout(() => c.classList.add("show"), 1100 + i * 650));
+
+  const words = ["faire vendre.", "capter l'attention.", "créer le désir.", "déclencher l'achat.", "faire vendre."];
+  const rot = $(".rot-word");
+  let wi = 0;
+  if (!reduced)
+    setInterval(() => {
+      rot.classList.add("out");
+      setTimeout(() => {
+        wi = (wi + 1) % words.length;
+        rot.textContent = words[wi];
+        rot.classList.remove("out");
+      }, 420);
+    }, 2600);
+
+  /* ---------- Réseau neuronal (canvas) ---------- */
+  function neural(canvas, density = 1) {
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let w, h, dpr, pts = [], visible = true, raf;
+    const mouse = { x: -9999, y: -9999 };
+    const size = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(90, (w * h) / 16000) * density);
+      pts = Array.from({ length: n }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.8 + 0.8,
+        g: Math.random() < 0.18,
+      }));
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      const max = 140;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        if (!reduced) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+          const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx, dy);
+          if (d < 180) { p.x += dx * 0.006; p.y += dy * 0.006; }
+        }
+        for (let j = i + 1; j < pts.length; j++) {
+          const q = pts[j];
+          const d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < max) {
+            const a = (1 - d / max) * 0.35;
+            ctx.strokeStyle = p.g || q.g ? `rgba(242,169,59,${a})` : `rgba(46,196,182,${a})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+        const md = Math.hypot(mouse.x - p.x, mouse.y - p.y);
+        if (md < 200) {
+          ctx.strokeStyle = `rgba(242,169,59,${(1 - md / 200) * 0.5})`;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+        ctx.fillStyle = p.g ? "#F2A93B" : "#2EC4B6";
+        ctx.shadowColor = ctx.fillStyle;
+        ctx.shadowBlur = p.g ? 10 : 6;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+      if (visible && !reduced) raf = requestAnimationFrame(draw);
+    };
+    size();
+    draw();
+    addEventListener("resize", () => { size(); if (reduced) draw(); });
+    const host = canvas.parentElement;
+    host.addEventListener("pointermove", (e) => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+    });
+    host.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      cancelAnimationFrame(raf);
+      if (visible && !reduced) raf = requestAnimationFrame(draw);
+    }).observe(canvas);
+  }
+  neural($("#neural"));
+  neural($("#neural2"), 0.7);
+
+  /* ---------- Halo du curseur + parallaxe + boutons magnétiques ---------- */
+  if (finePointer && !reduced) {
+    const glow = $(".cursor-glow");
+    let gx = -999, gy = -999, tx = gx, ty = gy;
+    addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; });
+    (function loop() {
+      gx += (tx - gx) * 0.12;
+      gy += (ty - gy) * 0.12;
+      glow.style.transform = `translate3d(${gx}px,${gy}px,0)`;
+      requestAnimationFrame(loop);
+    })();
+
+    const pv = $("[data-parallax]");
+    $(".hero").addEventListener("pointermove", (e) => {
+      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+      pv.style.transform = `perspective(1000px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translate3d(${x * 16}px,${y * 16}px,0)`;
+    });
+
+    $$(".magnetic").forEach((b) => {
+      b.addEventListener("pointermove", (e) => {
+        const r = b.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+        b.style.transform = `translate(${x * 0.18}px,${y * 0.3}px)`;
+      });
+      b.addEventListener("pointerleave", () => (b.style.transform = ""));
+    });
+
+    // inclinaison 3D des créations
+    $$(".g-item").forEach((g) => {
+      g.addEventListener("pointermove", (e) => {
+        const r = g.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        g.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+      });
+      g.addEventListener("pointerleave", () => (g.style.transform = ""));
+    });
+  }
+
+  /* ---------- Cartes « problème » (tactile) ---------- */
+  $$(".pain").forEach((p) => p.addEventListener("click", () => p.classList.toggle("flip")));
+
+  /* ---------- Comparateur Plaire / Vendre ---------- */
+  const cmp = $("#compare");
+  const handle = $("#handle");
+  const setPos = (pct) => {
+    pct = Math.max(0, Math.min(100, pct));
+    cmp.style.setProperty("--pos", pct + "%");
+    handle.setAttribute("aria-valuenow", Math.round(pct));
+  };
+  let dragging = false, touched = false;
+  const fromEvent = (e) => {
+    const r = cmp.getBoundingClientRect();
+    setPos(((e.clientX - r.left) / r.width) * 100);
+  };
+  cmp.addEventListener("pointerdown", (e) => {
+    dragging = touched = true;
+    cmp.setPointerCapture(e.pointerId);
+    fromEvent(e);
+  });
+  cmp.addEventListener("pointermove", (e) => dragging && fromEvent(e));
+  cmp.addEventListener("pointerup", () => (dragging = false));
+  cmp.addEventListener("pointercancel", () => (dragging = false));
+  handle.addEventListener("keydown", (e) => {
+    const cur = parseFloat(handle.getAttribute("aria-valuenow"));
+    if (e.key === "ArrowLeft") { setPos(cur - 5); touched = true; e.preventDefault(); }
+    if (e.key === "ArrowRight") { setPos(cur + 5); touched = true; e.preventDefault(); }
+  });
+  // démo automatique pour inviter à l'interaction
+  new IntersectionObserver(([e], obs) => {
+    if (!e.isIntersecting || reduced) return;
+    obs.disconnect();
+    const seq = [[50, 15], [15, 85], [85, 50]];
+    let k = 0;
+    const run = () => {
+      if (touched || k >= seq.length) return;
+      const [a, b] = seq[k++];
+      const t0 = performance.now(), dur = 900;
+      const step = (t) => {
+        if (touched) return;
+        const p = Math.min(1, (t - t0) / dur);
+        const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        setPos(a + (b - a) * ease);
+        p < 1 ? requestAnimationFrame(step) : setTimeout(run, 250);
+      };
+      requestAnimationFrame(step);
+    };
+    setTimeout(run, 500);
+  }, { threshold: 0.5 }).observe(cmp);
+
+  /* ---------- Studio IA (démo) ---------- */
+  const SECTORS = {
+    cosmetique: {
+      label: "Cosmétique", c1: "#F2A93B", c2: "#2EC4B6", bg1: "#2a1d2f", bg2: "#0f1424",
+      product: "sérum éclat", benefit: "Une peau qui <em>brille</em>, naturellement.",
+      price: [15000, 11900], tags: "#beaute #skincare #dakar #glow",
+      abonne: "3 erreurs qui <em>ternissent</em> votre peau.",
+      event: "Atelier beauté : <em>votre routine</em> en 1 h.",
+    },
+    restaurant: {
+      label: "Restaurant", c1: "#FF8A3D", c2: "#F2C14E", bg1: "#2b1a12", bg2: "#110c0a",
+      product: "menu thiéboudiène", benefit: "Le vrai goût de <em>chez nous</em>, livré chaud.",
+      price: [5000, 3900], tags: "#dakarfood #thieb #livraison #miam",
+      abonne: "La recette que <em>tout Dakar</em> nous demande.",
+      event: "Soirée dibi : <em>samedi, on vous attend.</em>",
+    },
+    mode: {
+      label: "Mode", c1: "#F2A93B", c2: "#E86A92", bg1: "#1b1a2e", bg2: "#0c0b17",
+      product: "collection wax", benefit: "Votre tenue de fête, <em>livrée en 24 h.</em>",
+      price: [25000, 19900], tags: "#modeafricaine #wax #dakar #tabaski",
+      abonne: "Comment porter le wax <em>au bureau.</em>",
+      event: "Vente privée : <em>-30 % ce samedi.</em>",
+    },
+    ecole: {
+      label: "École", c1: "#2EC4B6", c2: "#F2A93B", bg1: "#10283a", bg2: "#08131f",
+      product: "inscription", benefit: "Leur avenir commence <em>à la rentrée.</em>",
+      price: [100000, 75000], tags: "#education #rentree #dakar #ecole",
+      abonne: "5 conseils pour <em>réussir son année.</em>",
+      event: "Portes ouvertes : <em>venez nous rencontrer.</em>",
+    },
+    clinique: {
+      label: "Clinique", c1: "#2EC4B6", c2: "#7AD3FF", bg1: "#0e2a33", bg2: "#071419",
+      product: "bilan de santé", benefit: "Votre santé, <em>sans attendre.</em>",
+      price: [45000, 35000], tags: "#sante #prevention #dakar #bienetre",
+      abonne: "Les 4 signes à <em>ne jamais ignorer.</em>",
+      event: "Journée dépistage <em>gratuite</em> ce samedi.",
+    },
+    immobilier: {
+      label: "Immobilier", c1: "#F2A93B", c2: "#2EC4B6", bg1: "#1c2433", bg2: "#0b0f18",
+      product: "appartement F3", benefit: "Votre F3 aux Almadies, <em>clé en main.</em>",
+      price: [0, 0], tags: "#immobilier #dakar #almadies #investir",
+      abonne: "Acheter à Dakar : <em>les 3 pièges</em> à éviter.",
+      event: "Visite privée : <em>samedi, 10 h.</em>",
+    },
+  };
+  const fmt = (n) => n.toLocaleString("fr-FR").replace(/ | /g, " ");
+
+  function compose({ sector, goal, tone, brand }) {
+    const s = SECTORS[sector];
+    const b = brand || "Votre marque";
+    const handle = (brand || "votre_marque").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "votre_marque";
+    const local = tone === "local", fun = tone === "fun";
+    let kicker, title, offer, cta, tag, caption, levers;
+
+    if (goal === "vendre") {
+      tag = "Offre limitée";
+      kicker = local ? "Dalal ak jamm" : fun ? "Ça part vite 🔥" : "Édition limitée";
+      title = s.benefit;
+      offer = s.price[0]
+        ? `<s>${fmt(s.price[0])}</s> <b>${fmt(s.price[1])} FCFA</b> · jusqu'à dimanche`
+        : `<b>Dès 15 % d'apport</b> · paiement échelonné`;
+      cta = "Commander sur WhatsApp →";
+      caption = [
+        fun ? `Alerte bonne affaire 🚨` : local ? `Ñëwleen ! 👋🏾` : `Ce week-end seulement.`,
+        `${b} vous offre notre ${s.product} ${s.price[0] ? `à ${fmt(s.price[1])} FCFA au lieu de ${fmt(s.price[0])}` : "avec un accompagnement de A à Z"}.`,
+        `⏳ Offre valable jusqu'à dimanche, dans la limite des stocks.`,
+        `📲 Écrivez-nous sur WhatsApp : on vous répond en 5 minutes. Paiement Wave ou Orange Money.`,
+        local ? `Jërëjëf ci seen kolere 🙏🏾` : "",
+        s.tags + " #promo",
+      ];
+      levers = ["Ancrage prix", "Urgence", "Rareté", "Bénéfice clair", "CTA unique"];
+    } else if (goal === "abonnes") {
+      tag = "À enregistrer";
+      kicker = local ? "Xamal sa bopp" : fun ? "Tu savais ? 🤯" : "Conseil d'expert";
+      title = s.abonne;
+      offer = `Swipez →  et enregistrez ce post.`;
+      cta = `Suivre @${handle}`;
+      caption = [
+        fun ? `Personne ne vous le dit, alors on le fait 👀` : local ? `Waaw, dañuy wax dëgg 👀` : `Ce que les experts savent, et que peu partagent.`,
+        `Dans ce carrousel : l'essentiel en 30 secondes, par ${b}.`,
+        `💾 Enregistrez-le pour plus tard.`,
+        `👉 Abonnez-vous : un conseil utile chaque semaine.`,
+        `Et vous, vous en étiez où ? Dites-le en commentaire 👇🏾`,
+        s.tags,
+      ];
+      levers = ["Curiosité", "Autorité", "Réciprocité", "Engagement", "Appartenance"];
+    } else {
+      tag = "Places limitées";
+      kicker = local ? "Ñëwleen !" : fun ? "On se voit ? 🎉" : "Événement";
+      title = s.event;
+      offer = `<b>Samedi · 10 h</b> · Dakar · inscription gratuite`;
+      cta = "Je réserve ma place →";
+      caption = [
+        fun ? `On organise un truc, et vous êtes invités 🎉` : local ? `Ñëwleen, ñu bokk ! 🤝🏾` : `Vous êtes invité.`,
+        `${b} vous ouvre ses portes ce samedi à 10 h.`,
+        `🎟️ Seulement 30 places : réservez maintenant sur WhatsApp.`,
+        `👥 Venez avec un proche, c'est encore mieux.`,
+        `📍 Dakar · adresse envoyée à l'inscription`,
+        s.tags + " #evenement",
+      ];
+      levers = ["Rareté", "Peur de manquer", "Preuve sociale", "Engagement", "CTA unique"];
+    }
+    return { s, b, handle, kicker, title, offer, cta, tag, caption: caption.filter(Boolean).join("\n"), levers };
+  }
+
+  const form = $("#studioForm");
+  const state = { sector: "cosmetique", goal: "vendre", tone: "pro" };
+  $$(".chips", form).forEach((group) => {
+    group.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip-opt");
+      if (!btn) return;
+      $$(".chip-opt", group).forEach((b) => b.classList.toggle("on", b === btn));
+      state[group.dataset.name] = btn.dataset.v;
+    });
+  });
+
+  const poster = $("#poster");
+  const capEl = $("#caption");
+  const steps = $$(".step-line");
+  const result = $("#result");
+  let typing = null, running = false, layout = 1;
+
+  function render(out, animate = true) {
+    const { s } = out;
+    poster.style.setProperty("--c1", s.c1);
+    poster.style.setProperty("--c2", s.c2);
+    poster.style.setProperty("--bg1", s.bg1);
+    poster.style.setProperty("--bg2", s.bg2);
+    poster.classList.remove("l1", "l2", "l3", "pop");
+    layout = (layout % 3) + 1;
+    poster.classList.add("l" + layout);
+    $("#pBrand").textContent = out.b;
+    $("#pTag").textContent = out.tag;
+    $("#pKicker").textContent = out.kicker;
+    $("#pTitle").innerHTML = out.title;
+    $("#pOffer").innerHTML = out.offer;
+    $("#pCta").textContent = out.cta;
+    $("#cHandle").textContent = out.handle;
+    void poster.offsetWidth;
+    poster.classList.add("pop");
+
+    const chips = $("#leverChips");
+    chips.innerHTML = "";
+    out.levers.forEach((l, i) => {
+      const sp = document.createElement("span");
+      sp.textContent = "⚡ " + l;
+      sp.style.animationDelay = (animate ? 0.9 : 0) + i * 0.12 + "s";
+      chips.appendChild(sp);
+    });
+
+    clearInterval(typing);
+    if (!animate || reduced) { capEl.textContent = out.caption; return; }
+    let i = 0;
+    const txt = out.caption;
+    capEl.innerHTML = '<span class="cur"></span>';
+    typing = setInterval(() => {
+      i += 2;
+      capEl.textContent = txt.slice(0, i);
+      capEl.insertAdjacentHTML("beforeend", '<span class="cur"></span>');
+      if (i >= txt.length) { clearInterval(typing); capEl.textContent = txt; }
+    }, 18);
+  }
+
+  function generate() {
+    if (running) return;
+    running = true;
+    const out = compose({ ...state, brand: $("#brandName").value.trim() });
+    result.classList.add("loading");
+    steps.forEach((s) => s.classList.remove("run", "done"));
+    const T = reduced ? 0 : 420;
+    steps.forEach((s, i) => {
+      setTimeout(() => s.classList.add("run"), i * T);
+      setTimeout(() => { s.classList.remove("run"); s.classList.add("done"); }, (i + 1) * T);
+    });
+    setTimeout(() => {
+      result.classList.remove("loading");
+      render(out);
+      running = false;
+      const sCta = $("#studioCta");
+      sCta.dataset.offer = `Campagne ${SECTORS[state.sector].label} (vu dans le Studio IA)`;
+    }, steps.length * T + 80);
+  }
+  $("#generate").addEventListener("click", generate);
+  render(compose({ ...state, brand: "" }), false);
+  steps.forEach((s) => s.classList.add("done"));
+
+  /* ---------- Galerie : filtres + visionneuse ---------- */
+  const items = $$(".g-item");
+  $$(".filter").forEach((f) =>
+    f.addEventListener("click", () => {
+      $$(".filter").forEach((x) => { x.classList.toggle("on", x === f); x.setAttribute("aria-selected", x === f); });
+      items.forEach((it) => it.classList.toggle("hidden", f.dataset.f !== "all" && it.dataset.cat !== f.dataset.f));
+    })
+  );
+
+  const lb = $("#lightbox");
+  const lbImg = $("img", lb);
+  const lbCap = $(".lb-cap", lb);
+  let cur = 0;
+  const visibleItems = () => items.filter((i) => !i.classList.contains("hidden"));
+  const show = (idx) => {
+    const v = visibleItems();
+    cur = (idx + v.length) % v.length;
+    const img = $("img", v[cur]);
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCap.textContent = $("figcaption", v[cur]).textContent;
+  };
+  items.forEach((it) => {
+    it.tabIndex = 0;
+    const open = () => { show(visibleItems().indexOf(it)); lb.hidden = false; document.body.style.overflow = "hidden"; $(".lb-close", lb).focus(); };
+    it.addEventListener("click", open);
+    it.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), open()));
+  });
+  const closeLb = () => { lb.hidden = true; document.body.style.overflow = ""; };
+  $(".lb-close", lb).addEventListener("click", closeLb);
+  $(".prev", lb).addEventListener("click", () => show(cur - 1));
+  $(".next", lb).addEventListener("click", () => show(cur + 1));
+  lb.addEventListener("click", (e) => e.target === lb && closeLb());
+  addEventListener("keydown", (e) => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
+
+  /* ---------- Méthode : ligne de progression ---------- */
+  const method = $("#method");
+  const fill = $("#methodFill");
+  const mSteps = $$(".m-step");
+  function updateMethod() {
+    if (!method) return;
+    const r = method.getBoundingClientRect();
+    const vertical = innerWidth <= 1080;
+    const p = Math.max(0, Math.min(1, (innerHeight * 0.75 - r.top) / (r.height * (vertical ? 1 : 0.9) + 1)));
+    fill.style.transform = vertical ? `scaleY(${p})` : `scaleX(${p})`;
+    mSteps.forEach((s, i) => s.classList.toggle("lit", p >= i / (mSteps.length - 1) - 0.02));
+  }
+
+  /* ---------- Quiz ---------- */
+  const QUESTIONS = [
+    "Savez-vous précisément <em>qui</em> achète chez vous, et pourquoi ?",
+    "Publiez-vous au moins <em>3 fois par semaine</em>, chaque semaine ?",
+    "Chaque post contient-il <em>un appel à l'action</em> clair (WhatsApp, lien, appel) ?",
+    "Vos visuels et vidéos sont-ils au niveau des <em>grandes marques</em> ?",
+    "Mesurez-vous chaque mois <em>combien de clients</em> viennent des réseaux ?",
+  ];
+  const qEl = $("#quizQ"), bar = $("#quizBar"), res = $("#quizRes"), answers = $(".quiz-a");
+  let qi = 0, score = 0;
+  const showQ = () => {
+    qEl.classList.remove("swap"); void qEl.offsetWidth; qEl.classList.add("swap");
+    qEl.innerHTML = `<small>Question ${qi + 1} / ${QUESTIONS.length}</small>${QUESTIONS[qi]}`;
+    bar.style.width = (qi / QUESTIONS.length) * 100 + "%";
+  };
+  const finish = () => {
+    bar.style.width = "100%";
+    qEl.hidden = true; answers.hidden = true; res.hidden = false;
+    const pct = Math.round((score / QUESTIONS.length) * 100);
+    let t, p;
+    if (score <= 2) { t = "Votre page vous coûte des clients."; p = "Vos concurrents captent l'attention que vous laissez filer. Bonne nouvelle : c'est là que les progrès sont les plus rapides."; }
+    else if (score <= 4) { t = "De bonnes bases, des ventes qui dorment."; p = "Il manque quelques leviers pour transformer vos abonnés en acheteurs. On vous montre lesquels en 30 minutes."; }
+    else { t = "Bravo, vous êtes dans le haut du panier."; p = "Prochaine étape : passer à l'échelle avec la vidéo, la publicité ciblée et l'IA."; }
+    $("#resTitle").textContent = t;
+    $("#resText").textContent = p;
+    $("#quizCta").dataset.offer = `Audit digital (score au test : ${score}/5)`;
+    let n = 0;
+    const arc = $("#scoreArc");
+    requestAnimationFrame(() => (arc.style.strokeDashoffset = 327 - (327 * pct) / 100));
+    const iv = setInterval(() => {
+      n = Math.min(score, n + 1);
+      $("#scoreTxt").textContent = n + "/5";
+      if (n >= score) clearInterval(iv);
+    }, 200);
+    $("#scoreTxt").textContent = "0/5";
+  };
+  answers.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-a]");
+    if (!b) return;
+    score += +b.dataset.a;
+    qi++;
+    qi < QUESTIONS.length ? showQ() : finish();
+  });
+  $("#quizRestart").addEventListener("click", () => {
+    qi = score = 0;
+    qEl.hidden = false; answers.hidden = false; res.hidden = true;
+    $("#scoreArc").style.strokeDashoffset = 327;
+    showQ();
+  });
+  showQ();
+
+  /* ---------- Tarifs : bascule ---------- */
+  const toggle = $(".toggle");
+  const pill = $(".toggle-pill");
+  const tBtns = $$("button", toggle);
+  const placePill = (btn) => {
+    pill.style.width = btn.offsetWidth + "px";
+    pill.style.transform = `translateX(${btn.offsetLeft - 6}px)`;
+  };
+  tBtns.forEach((b) =>
+    b.addEventListener("click", () => {
+      tBtns.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
+      placePill(b);
+      $$(".pricing").forEach((g) => {
+        const on = g.dataset.group === b.dataset.t;
+        g.hidden = !on;
+        if (on) {
+          $$(".reveal", g).forEach((r) => r.classList.add("in"));
+          g.classList.remove("swap"); void g.offsetWidth; g.classList.add("swap");
+        }
+      });
+    })
+  );
+  const initPill = () => placePill($("button.on", toggle));
+  document.fonts ? document.fonts.ready.then(initPill) : initPill();
+  addEventListener("resize", initPill);
+
+  /* ---------- Compte à rebours ---------- */
+  const cd = $("#countdown");
+  const target = new Date(CONFIG.academyDate).getTime();
+  const units = { d: $('[data-u="d"]', cd), h: $('[data-u="h"]', cd), m: $('[data-u="m"]', cd), s: $('[data-u="s"]', cd) };
+  const tick = () => {
+    let diff = Math.max(0, target - Date.now());
+    const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+    const h = Math.floor(diff / 36e5); diff -= h * 36e5;
+    const m = Math.floor(diff / 6e4); diff -= m * 6e4;
+    const s = Math.floor(diff / 1e3);
+    units.d.textContent = String(d).padStart(2, "0");
+    units.h.textContent = String(h).padStart(2, "0");
+    units.m.textContent = String(m).padStart(2, "0");
+    units.s.textContent = String(s).padStart(2, "0");
+  };
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- Liens « offre » → pré-remplissage du formulaire ---------- */
+  const need = $("#needSelect");
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-offer]");
+    if (!a) return;
+    const val = a.dataset.offer;
+    let opt = [...need.options].find((o) => o.value === val || o.text === val);
+    if (!opt) { opt = new Option(val, val); need.add(opt, 0); }
+    need.value = opt.value;
+    need.animate([{ borderColor: "#F2A93B", boxShadow: "0 0 0 4px rgba(242,169,59,.3)" }, { boxShadow: "0 0 0 0 rgba(242,169,59,0)" }], { duration: 1600, delay: 600 });
+  });
+
+  /* ---------- Formulaire → WhatsApp ---------- */
+  const cForm = $("#contactForm");
+  cForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = new FormData(cForm);
+    const name = (f.get("name") || "").trim();
+    const nameInput = cForm.elements.name;
+    if (!name) {
+      nameInput.classList.add("invalid");
+      nameInput.focus();
+      nameInput.placeholder = "Votre prénom, s'il vous plaît";
+      return;
+    }
+    nameInput.classList.remove("invalid");
+    const company = (f.get("company") || "").trim();
+    const msg = (f.get("msg") || "").trim();
+    const text =
+      `Bonjour MaxiMind ! Je m'appelle ${name}` +
+      (company ? ` (${company})` : "") +
+      `.\nJe suis intéressé(e) par : ${f.get("need")}.` +
+      (msg ? `\n\n${msg}` : "") +
+      `\n\n(Envoyé depuis le site MaxiMind)`;
+    window.open(waLink(text), "_blank", "noopener");
+  });
+  $$(".wa-link").forEach((a) => {
+    a.href = waLink("Bonjour MaxiMind ! J'aimerais parler de mon projet.");
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+
+  /* ---------- Rappel tarif lancement (une fois par visite) ---------- */
+  const toast = $("#toast");
+  let toastShown = false;
+  try { toastShown = sessionStorage.getItem("mm-toast") === "1"; } catch (_) {}
+  const showToast = () => {
+    if (toastShown || Date.now() > target) return;
+    toastShown = true;
+    try { sessionStorage.setItem("mm-toast", "1"); } catch (_) {}
+    toast.innerHTML = `<span>🎓 <b>Formation IA du 9 janvier :</b> 40 000 FCFA pour les 10 premières places.</span><a href="#academie">Voir →</a><button aria-label="Fermer">×</button>`;
+    toast.classList.add("show");
+    $("button", toast).addEventListener("click", () => toast.classList.remove("show"));
+    $("a", toast).addEventListener("click", () => toast.classList.remove("show"));
+    setTimeout(() => toast.classList.remove("show"), 12000);
+  };
+  const toastObs = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { setTimeout(showToast, 1200); toastObs.disconnect(); }
+  }, { threshold: 0.3 });
+  toastObs.observe($("#tarifs"));
+  // pas de rappel si le visiteur est déjà sur l'Académie
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { toastShown = true; toast.classList.remove("show"); } }, { threshold: 0.2 }).observe($("#academie"));
+
+  onScroll();
+})();
