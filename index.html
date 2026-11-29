@@ -77,20 +77,40 @@
       <a href="#creations" class="btn btn-ghost btn-lg">Voir nos créations</a>
     </div>
 
-    <div class="pulse-stage reveal">
-      <div class="orbit" id="orbit" aria-label="Nos créations">
-        <button type="button" class="orb" data-i="0" aria-label="Voir : En mouvement"><img src="assets/img/n4-mouvement.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></button>
-        <button type="button" class="orb" data-i="1" aria-label="Voir : Être choisi"><img src="assets/img/n2-etre-choisi.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></button>
-        <button type="button" class="orb" data-i="2" aria-label="Voir : Page morte ?"><img src="assets/img/v8-page-morte.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></button>
-        <button type="button" class="orb" data-i="3" aria-label="Voir : Vendre transforme"><img src="assets/img/n3-neuromarketing.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></button>
-        <button type="button" class="orb" data-i="4" aria-label="Voir : En 1 journée"><img src="assets/img/n1-academie.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></button>
-        <button type="button" class="orb" data-i="5" aria-label="Voir : L'IA en 1 jour"><img src="assets/img/v9-ia-1-jour.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></button>
+    <div class="c3" id="c3" aria-roledescription="carrousel" aria-label="Nos créations">
+      <div class="c3-scene">
+        <div class="c3-ring">
+          <div class="c3-floor" aria-hidden="true"><svg><use href="#logo-m"/></svg></div>
+          <button type="button" class="c3-card" data-i="0" aria-label="En mouvement">
+            <span class="c3-face c3-front"><img src="assets/img/n4-mouvement.webp" alt="" draggable="false" decoding="async"></span>
+            <span class="c3-face c3-back" aria-hidden="true"><svg><use href="#logo-m"/></svg></span>
+          </button>
+          <button type="button" class="c3-card" data-i="1" aria-label="Être choisi">
+            <span class="c3-face c3-front"><img src="assets/img/n2-etre-choisi.webp" alt="" draggable="false" decoding="async"></span>
+            <span class="c3-face c3-back" aria-hidden="true"><svg><use href="#logo-m"/></svg></span>
+          </button>
+          <button type="button" class="c3-card wide" data-i="2" aria-label="Page morte ?">
+            <span class="c3-face c3-front"><img class="c3-blur" src="assets/img/v8-page-morte.webp" alt="" aria-hidden="true" draggable="false"><img src="assets/img/v8-page-morte.webp" alt="" draggable="false" decoding="async"></span>
+            <span class="c3-face c3-back" aria-hidden="true"><svg><use href="#logo-m"/></svg></span>
+          </button>
+          <button type="button" class="c3-card" data-i="3" aria-label="Vendre transforme">
+            <span class="c3-face c3-front"><img src="assets/img/n3-neuromarketing.webp" alt="" draggable="false" decoding="async"></span>
+            <span class="c3-face c3-back" aria-hidden="true"><svg><use href="#logo-m"/></svg></span>
+          </button>
+          <button type="button" class="c3-card" data-i="4" aria-label="En 1 journée">
+            <span class="c3-face c3-front"><img src="assets/img/n1-academie.webp" alt="" draggable="false" decoding="async"></span>
+            <span class="c3-face c3-back" aria-hidden="true"><svg><use href="#logo-m"/></svg></span>
+          </button>
+          <button type="button" class="c3-card wide" data-i="5" aria-label="L'IA en 1 jour">
+            <span class="c3-face c3-front"><img class="c3-blur" src="assets/img/v9-ia-1-jour.webp" alt="" aria-hidden="true" draggable="false"><img src="assets/img/v9-ia-1-jour.webp" alt="" draggable="false" decoding="async"></span>
+            <span class="c3-face c3-back" aria-hidden="true"><svg><use href="#logo-m"/></svg></span>
+          </button>
+        </div>
       </div>
-      <p class="orbit-cap" id="orbitCap" aria-live="polite"><b>En mouvement</b><span>Campagne agence</span></p>
-      <div class="pulse-core">
-        <span class="core-disc"><i class="disc-shine"></i></span>
-        <div class="m3d" id="m3d" role="img" aria-label="Logo MaxiMind en 3D"><div class="m3d-stack" id="m3dStack"></div></div>
-        <span class="m3d-shadow"></span>
+      <div class="c3-ui">
+        <button type="button" class="c3-btn" data-c3-prev aria-label="Création précédente">←</button>
+        <p class="c3-cap" id="c3Cap" aria-live="polite"><b>En mouvement</b><span>Campagne agence</span></p>
+        <button type="button" class="c3-btn" data-c3-next aria-label="Création suivante">→</button>
       </div>
     </div>
 

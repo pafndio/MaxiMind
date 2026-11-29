@@ -1231,6 +1231,136 @@
     }
   }
 
+  /* =========== Accueil : carrousel 3D =========== */
+  const c3 = $("#c3");
+  if (c3) {
+    const ring = $(".c3-ring", c3), scene = $(".c3-scene", c3), floor = $(".c3-floor", c3);
+    const cards = $$(".c3-card", c3), N = cards.length, STEP = 360 / N;
+    const capEl = $("#c3Cap");
+    const capData = $$(".panel").map((p) => [$(".panel-name", p).textContent, $(".panel-tag", p).textContent]);
+    const AUTO = reduced ? 0 : -9; // degrés par seconde
+    const st = { rot: 0, vel: AUTO, target: null, front: -1, tx: 0, mx: 0, my: 0, vis: true, drag: null, moved: 0, enter: motion ? 0 : 1 };
+    let R = 0, cw = 0, ch = 0;
+    const norm = (a) => ((a % 360) + 540) % 360 - 180; // → [-180, 180[
+    const measure = () => {
+      cw = cards[0].offsetWidth; ch = cards[0].offsetHeight;
+      R = Math.round((cw / (2 * Math.tan(Math.PI / N))) * 1.34);
+      const fs = 2 * R + cw * 1.4;
+      floor.style.width = floor.style.height = fs + "px";
+      floor.style.transform = `translate(-50%,-50%) translateY(${(ch / 2 + 26).toFixed(0)}px) rotateX(90deg)`;
+    };
+    const setFront = (i) => {
+      st.front = i;
+      cards.forEach((c, k) => c.classList.toggle("is-front", k === i));
+      capEl.classList.add("swap");
+      setTimeout(() => {
+        const [n, t] = capData[i] || [cards[i].getAttribute("aria-label"), ""];
+        capEl.innerHTML = `<b>${n}</b><span>${t}</span>`;
+        capEl.classList.remove("swap");
+      }, 200);
+    };
+    const goToCard = (i) => {
+      // plus court chemin pour amener la carte i de face
+      st.target = st.rot - norm(i * STEP + st.rot);
+    };
+    measure();
+    addEventListener("resize", measure);
+    new IntersectionObserver(([e]) => (st.vis = e.isIntersecting)).observe(c3);
+    addEventListener("pointermove", (e) => {
+      st.mx = (e.clientX / innerWidth - 0.5) * 2;
+      st.my = (e.clientY / innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    // glisser avec inertie
+    c3.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".c3-btn")) return;
+      st.drag = { x: e.clientX, t: performance.now() };
+      st.moved = 0; st.target = null;
+      c3.classList.add("dragging");
+      c3.setPointerCapture(e.pointerId);
+    });
+    c3.addEventListener("pointermove", (e) => {
+      if (!st.drag) return;
+      const now = performance.now(), dx = e.clientX - st.drag.x, dt = Math.max(1, now - st.drag.t);
+      st.rot += dx * 0.32;
+      st.vel = (dx * 0.32) / (dt / 1000);
+      st.moved += Math.abs(dx);
+      st.drag = { x: e.clientX, t: now };
+    });
+    const endDrag = (e) => {
+      if (!st.drag) return;
+      st.drag = null;
+      c3.classList.remove("dragging");
+      if (st.moved < 6) {
+        // un clic : la carte de face s'ouvre, une autre vient de face
+        const el = document.elementsFromPoint(e.clientX, e.clientY).find((x) => x.classList && x.classList.contains("c3-card"));
+        if (el) {
+          const i = +el.dataset.i;
+          if (i === st.front) openLb(i); else goToCard(i);
+        }
+      }
+    };
+    c3.addEventListener("pointerup", endDrag);
+    c3.addEventListener("pointercancel", endDrag);
+    const snapStep = (dir) => {
+      const base = st.target != null ? st.target : st.rot;
+      st.target = Math.round(base / STEP) * STEP + dir * STEP;
+    };
+    $("[data-c3-prev]", c3).addEventListener("click", () => snapStep(1));
+    $("[data-c3-next]", c3).addEventListener("click", () => snapStep(-1));
+    c3.tabIndex = 0;
+    c3.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { snapStep(1); e.preventDefault(); }
+      if (e.key === "ArrowRight") { snapStep(-1); e.preventDefault(); }
+      if (e.key === "Enter" && st.front >= 0) openLb(st.front);
+    });
+
+    let last = performance.now(), hold = 0;
+    (function spin(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (st.vis) {
+        if (!st.drag) {
+          if (st.target != null) {
+            st.rot += (st.target - st.rot) * 0.09;
+            st.vel = 0;
+            if (Math.abs(st.target - st.rot) < 0.05) { st.rot = st.target; st.target = null; hold = 2.2; }
+          } else if (hold > 0) {
+            hold -= dt; // laisse la carte choisie de face un instant
+          } else {
+            const boost = lenis ? Math.max(-60, Math.min(60, lenis.velocity)) * -1.4 : 0;
+            st.vel += (AUTO + boost - st.vel) * 0.035;
+            st.rot += st.vel * dt;
+          }
+        }
+        st.tx += ((-6 - st.my * 7) - st.tx) * 0.06;
+        const ty = st.mx * 10;
+        ring.style.transform = `translateZ(${-R}px) rotateX(${st.tx.toFixed(2)}deg) rotateY(${(st.rot + ty).toFixed(2)}deg)`;
+        let best = 999, front = 0;
+        cards.forEach((c, i) => {
+          const a = norm(i * STEP + st.rot + ty);
+          const f = Math.cos((a * Math.PI) / 180); // 1 = de face, -1 = de dos
+          const pop = Math.pow(Math.max(0, f), 10) * 36;
+          c.style.transform = `rotateY(${i * STEP}deg) translateZ(${(R + pop).toFixed(1)}px)`;
+          c.style.setProperty("--b", (0.5 + 0.5 * Math.max(0, f)).toFixed(3));
+          c.style.setProperty("--gl", (50 - a * 0.9).toFixed(1) + "%");
+          if (Math.abs(a) < best) { best = Math.abs(a); front = i; }
+        });
+        if (front !== st.front) setFront(front);
+        scene.style.opacity = st.enter.toFixed(3);
+        scene.style.transform = `scale(${(0.82 + 0.18 * st.enter).toFixed(3)}) translateY(${((1 - st.enter) * 40).toFixed(1)}px)`;
+      }
+      requestAnimationFrame(spin);
+    })(last);
+
+    if (motion) {
+      // entrée : l'anneau arrive en tournant vite puis ralentit
+      st.vel = -220;
+      G.to(st, { enter: 1, duration: 1.6, ease: "expo.out", delay: 0.2 });
+      // au défilement : l'anneau bascule et s'éloigne
+      G.to(c3, { rotateX: 18, transformPerspective: 1000, scale: 0.86, opacity: 0.35, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    }
+  }
+
   // --- Mots qui s'allument au défilement
   if (motion) {
     $$(".lead").forEach((el) => {
