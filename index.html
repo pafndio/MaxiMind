@@ -24,6 +24,12 @@
     <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0">
       <stop offset="0" stop-color="#F2541A"/><stop offset="1" stop-color="#FF9A3C"/>
     </linearGradient>
+    <symbol id="logo-m-side" viewBox="0 0 44 36">
+      <path d="M5 31 L12 8 L22 23 L35 7" fill="none" stroke="#B8401A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 6.5 H36 V16.5" fill="none" stroke="#B8401A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="8" r="4" fill="#00806C"/>
+      <circle cx="22" cy="23" r="4" fill="#00806C"/>
+    </symbol>
     <symbol id="logo-m" viewBox="0 0 44 36">
       <path d="M5 31 L12 8 L22 23 L35 7" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M26 6.5 H36 V16.5" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -93,12 +99,13 @@
       </svg>
       <div class="pulse-core">
         <span class="ring"></span><span class="ring"></span><span class="ring"></span>
-        <span class="core-disc"></span>
-        <svg class="core-logo" role="img" aria-label="Logo MaxiMind"><use href="#logo-m"/></svg>
+        <span class="core-disc"><i class="disc-shine"></i></span>
+        <div class="m3d" id="m3d" role="img" aria-label="Logo MaxiMind en 3D"><div class="m3d-stack" id="m3dStack"></div></div>
+        <span class="m3d-shadow"></span>
       </div>
-      <div class="chip chip-1"><i class="d t"></i>Nouvelle commande</div>
-      <div class="chip chip-2"><i class="d g"></i>Nouveau message</div>
-      <div class="chip chip-3"><i class="d t"></i>Nouvel abonné</div>
+      <div class="chip chip-1" data-depth="1.6"><span class="app app-wa"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3zm4.4 12.6c-.2.5-1.1 1-1.6 1.1-.4.1-1 .1-1.6-.1a13 13 0 0 1-5.6-4.9c-.4-.6-.8-1.4-.8-2.3s.5-1.4.7-1.6c.2-.2.4-.3.6-.3h.4c.1 0 .3 0 .5.4l.7 1.7c.1.1.1.3 0 .4l-.3.5-.3.4c-.1.1-.2.3-.1.5.5.8 1 1.4 1.7 2 .7.6 1.4.9 1.7 1 .2.1.4.1.5-.1l.7-.9c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.1.1.6-.1 1.1z"/></svg></span><span class="n-txt"><b>WhatsApp</b><small>Nouvelle commande · 2 articles</small></span><time>maint.</time></div>
+      <div class="chip chip-2" data-depth="1.1"><span class="app app-ig"><i></i></span><span class="n-txt"><b>Instagram</b><small>« C'est dispo en taille M ? »</small></span><time>1 min</time></div>
+      <div class="chip chip-3" data-depth="2"><span class="app app-wave">W</span><span class="n-txt"><b>Wave</b><small>Paiement reçu · 19 900 FCFA</small></span><time>2 min</time></div>
     </div>
 
     <ul class="stats reveal">
@@ -131,36 +138,45 @@
         <div class="player">
           <div class="pl-screen">
             <span class="rec"><i></i>REC</span>
+            <span class="tc" id="tc">00:00:00</span>
             <span class="pl-title">Votre marque<br><em>mérite la lumière.</em></span>
             <span class="pl-sub" id="plSub"></span>
-            <button class="pl-play" aria-label="Lecture" tabindex="-1">▶</button>
+            <button class="pl-play" id="plPlay" aria-label="Pause">❚❚</button>
           </div>
           <div class="pl-bar"><span></span></div>
           <div class="pl-tracks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="wave-bars" id="waveBars" aria-hidden="true"></div>
         </div>
       </article>
 
       <article class="tile t-neuro reveal" data-tilt>
         <header><span class="t-ic t">◎</span><div><h3>Neuromarketing</h3><p>Ce qui déclenche l'achat.</p></div></header>
         <div class="meters">
-          <div class="meter"><span>Attention</span><i style="--v:92%"></i></div>
-          <div class="meter"><span>Émotion</span><i style="--v:78%"></i></div>
-          <div class="meter"><span>Mémorisation</span><i style="--v:84%"></i></div>
-          <div class="meter"><span>Intention d'achat</span><i style="--v:88%"></i></div>
+          <div class="meter" data-base="92"><span>Attention<em>92 %</em></span><i style="--v:92%"></i></div>
+          <div class="meter" data-base="78"><span>Émotion<em>78 %</em></span><i style="--v:78%"></i></div>
+          <div class="meter" data-base="84"><span>Mémorisation<em>84 %</em></span><i style="--v:84%"></i></div>
+          <div class="meter" data-base="88"><span>Intention d'achat<em>88 %</em></span><i style="--v:88%"></i></div>
         </div>
       </article>
 
       <article class="tile t-social reveal" data-tilt>
         <header><span class="t-ic">♥</span><div><h3>Social media</h3><p>12 à 20 posts par mois.</p></div></header>
-        <div class="notifs" id="notifs"></div>
+        <div class="phone" data-tilt3d>
+          <span class="ph-island"></span>
+          <div class="ph-status"><span id="phTime">9:41</span><span class="ph-icons">5G <i></i></span></div>
+          <div class="ph-wall"></div>
+          <div class="notifs" id="notifs"></div>
+        </div>
       </article>
 
       <article class="tile t-shop reveal" data-tilt>
         <header><span class="t-ic">◧</span><div><h3>Web et e-commerce</h3><p>Wave et Orange Money.</p></div></header>
         <div class="checkout" id="checkout">
+          <div class="co-bar"><i></i><i></i><i></i><span>maboutique.sn/panier</span></div>
           <div class="co-row"><span>Tenue wax · taille M</span><b>19 900 FCFA</b></div>
           <div class="co-pay"><span class="wave">Wave</span><span class="om">Orange Money</span></div>
           <div class="co-btn"><span class="co-label">Payer maintenant</span><span class="co-ok">✓ Paiement reçu</span></div>
+          <svg class="fake-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 1.6L10 20z" fill="#14142B" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
         </div>
       </article>
 
@@ -172,6 +188,7 @@
             <path class="ch-area" d="M0 120 L40 112 L80 116 L120 96 L160 100 L200 78 L240 82 L280 56 L320 50 L360 30 L400 18 V140 H0Z" fill="url(#areaV)"/>
             <path class="ch-line" d="M0 120 L40 112 L80 116 L120 96 L160 100 L200 78 L240 82 L280 56 L320 50 L360 30 L400 18" fill="none" stroke="#6C4CF5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
+          <span class="ch-dot" aria-hidden="true"></span>
           <div class="ch-kpi"><small>Messages reçus</small><b>×<span data-count="3">0</span></b><em>exemple</em></div>
         </div>
       </article>
@@ -192,7 +209,7 @@
       <h2>Plaire <span class="neq">≠</span> <span class="accent">Vendre</span></h2>
       <p class="lead">Même produit. Glissez pour voir la différence.</p>
     </div>
-    <div class="compare reveal" id="compare">
+    <div class="compare reveal" id="compare" data-tilt3d="soft">
       <!-- AVANT -->
       <div class="post post-before">
         <div class="post-head"><span class="av"></span><span><b>ma_boutique_dkr</b><small>Dakar</small></span></div>
@@ -250,7 +267,7 @@
       </ol>
       <p class="fineprint">Simulation pédagogique.</p>
     </div>
-    <div class="heat-stage reveal" id="heatStage">
+    <div class="heat-stage reveal" id="heatStage" data-tilt3d="soft">
       <img src="assets/img/v3-community.webp" alt="Visuel MaxiMind : Vous vendez. On gère vos réseaux." width="900" height="1125" loading="lazy">
       <canvas id="heatCanvas" aria-hidden="true"></canvas>
       <svg class="gaze" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
@@ -258,6 +275,7 @@
       </svg>
       <span class="gz g1">1</span><span class="gz g2">2</span><span class="gz g3">3</span><span class="gz g4">4</span>
       <div class="scan" aria-hidden="true"></div>
+      <span class="gaze-dot" id="gazeDot" aria-hidden="true"></span>
     </div>
   </div>
 </section>
@@ -314,7 +332,7 @@
           <div class="step-line"><i></i>Légende</div>
         </div>
         <div class="studio-result" id="result">
-          <div class="poster" id="poster">
+          <div class="poster" id="poster" data-tilt3d>
             <div class="poster-bg"></div>
             <div class="poster-orb"></div>
             <div class="poster-grid"></div>
@@ -466,7 +484,7 @@
     </div>
 
     <div class="academy-side reveal">
-      <img src="assets/img/orb-sphere.webp" alt="Sphère lumineuse représentant un réseau neuronal" loading="lazy" width="900" height="874" class="sphere">
+      <div class="sphere-wrap" data-tilt3d><img src="assets/img/orb-sphere.webp" alt="Sphère lumineuse représentant un réseau neuronal" loading="lazy" width="900" height="874" class="sphere"></div>
       <ul class="takeaways">
         <li>6 ateliers</li><li>50 prompts</li><li>Attestation</li><li>Suivi J+15</li>
       </ul>

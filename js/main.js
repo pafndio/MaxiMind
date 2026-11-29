@@ -691,7 +691,6 @@
 
   // Paiement Wave / Orange Money
   const co = $("#checkout");
-  every(() => { co.classList.add("paid"); setTimeout(() => co.classList.toggle("paid", false), 1800); }, 3600);
 
   // Prompt R-C-T-F tapé en direct
   const PROMPTS = [
@@ -787,6 +786,197 @@
       if (b.dataset.h !== "heat") stage.classList.add(b.dataset.h);
       else playHeat();
     }));
+  }
+
+  /* =========== Objets réalistes et dynamiques =========== */
+
+  // Inclinaison 3D + reflet de lumière
+  $$("[data-tilt3d]").forEach((el) => {
+    const max = el.dataset.tilt3d === "soft" ? 4 : 9;
+    if (!finePointer || reduced) return;
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.classList.add("tilting");
+      el.style.transform = `perspective(900px) rotateY(${(x - 0.5) * max * 2}deg) rotateX(${(0.5 - y) * max * 2}deg)`;
+      el.style.setProperty("--gx", x * 100 + "%");
+      el.style.setProperty("--gy", y * 100 + "%");
+    });
+    el.addEventListener("pointerleave", () => {
+      el.classList.remove("tilting");
+      el.style.transform = "";
+    });
+  });
+
+  // M en relief : couches empilées qui tournent avec la souris (ou l'inclinaison du téléphone)
+  const stack = $("#m3dStack");
+  if (stack) {
+    const LAYERS = 14;
+    for (let i = LAYERS - 1; i >= 0; i--) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 44 36");
+      svg.setAttribute("class", i === 0 ? "m-front" : "m-side");
+      svg.style.transform = `translateZ(${-i * 1.6}px)`;
+      const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      use.setAttribute("href", i === 0 ? "#logo-m" : "#logo-m-side");
+      svg.appendChild(use);
+      stack.appendChild(svg);
+    }
+    const disc = $(".core-disc");
+    let tx = 0, ty = 0, cx = 0, cy = 0, pointerAt = 0;
+    const hero = $(".hero");
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      pointerAt = performance.now();
+    });
+    addEventListener("deviceorientation", (e) => {
+      if (e.gamma == null) return;
+      tx = Math.max(-1, Math.min(1, e.gamma / 30));
+      ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
+      pointerAt = performance.now();
+    });
+    let heroVisible = true;
+    new IntersectionObserver(([e]) => (heroVisible = e.isIntersecting)).observe(hero);
+    (function spin(t) {
+      if (heroVisible) {
+        const idle = performance.now() - pointerAt > 2500;
+        const gx = idle ? Math.sin(t / 1600) * 0.75 : tx;
+        const gy = idle ? Math.cos(t / 2100) * 0.3 : ty;
+        cx += (gx - cx) * 0.07;
+        cy += (gy - cy) * 0.07;
+        stack.style.transform = `rotateY(${cx * 32}deg) rotateX(${-cy * 18}deg)`;
+        disc.style.setProperty("--rx", (cx * 10).toFixed(2));
+        disc.style.setProperty("--ry", (cy * 6).toFixed(2));
+      }
+      if (!reduced) requestAnimationFrame(spin);
+    })(0);
+
+    // profondeur des notifications
+    const chipsD = $$(".pulse-stage .chip");
+    hero.addEventListener("pointermove", () => {
+      chipsD.forEach((c) => {
+        const d = +c.dataset.depth || 1;
+        c.style.setProperty("--px", (-tx * 10 * d).toFixed(1) + "px");
+        c.style.setProperty("--py", (-ty * 8 * d).toFixed(1) + "px");
+      });
+    });
+  }
+
+  // Vidéo : timecode, onde audio, lecture / pause
+  const player = $(".player");
+  if (player) {
+    const bars = $("#waveBars");
+    for (let i = 0; i < 36; i++) {
+      const b = document.createElement("i");
+      b.style.setProperty("--d", (0.35 + Math.random() * 0.6).toFixed(2) + "s");
+      b.style.setProperty("--dl", (-Math.random()).toFixed(2) + "s");
+      b.style.setProperty("--h", (0.35 + Math.random() * 0.65).toFixed(2));
+      bars.appendChild(b);
+    }
+    const tc = $("#tc"), btn = $("#plPlay");
+    let frames = 0;
+    setInterval(() => {
+      if (player.classList.contains("paused")) return;
+      frames = (frames + 1) % (30 * 25);
+      const sec = Math.floor(frames / 25), f = frames % 25;
+      tc.textContent = `00:${String(sec).padStart(2, "0")}:${String(f).padStart(2, "0")}`;
+    }, 40);
+    btn.addEventListener("click", () => {
+      const p = player.classList.toggle("paused");
+      btn.textContent = p ? "▶" : "❚❚";
+      btn.setAttribute("aria-label", p ? "Lecture" : "Pause");
+    });
+  }
+
+  // Neuro : les valeurs respirent
+  const meters = $$(".meter[data-base]");
+  setInterval(() => {
+    if (document.hidden) return;
+    meters.forEach((m) => {
+      const v = Math.max(55, Math.min(99, +m.dataset.base + Math.round((Math.random() - 0.5) * 12)));
+      $("em", m).textContent = v + " %";
+      $("i", m).style.setProperty("--v", v + "%");
+    });
+  }, 1400);
+
+  // Téléphone : heure réelle à Dakar
+  const phTime = $("#phTime");
+  const setTime = () => {
+    if (phTime) phTime.textContent = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Dakar" });
+  };
+  setTime();
+  setInterval(setTime, 30000);
+
+  // Boutique : le curseur clique, paiement reçu, confettis
+  const shop = $("#checkout");
+  if (shop) {
+    const COLORS = ["#6C4CF5", "#00C2A8", "#FFC93C", "#FF6B2C", "#FF4F8B"];
+    const confetti = () => {
+      for (let i = 0; i < 16; i++) {
+        const c = document.createElement("span");
+        c.className = "confetti";
+        c.style.background = COLORS[i % COLORS.length];
+        c.style.setProperty("--x", (Math.random() - 0.5) * 180 + "px");
+        c.style.setProperty("--y", -(30 + Math.random() * 90) + "px");
+        c.style.setProperty("--r", Math.random() * 540 + "deg");
+        shop.appendChild(c);
+        setTimeout(() => shop.removeChild(c), 1000);
+      }
+    };
+    every(() => {
+      shop.classList.remove("demo", "paid");
+      void shop.offsetWidth;
+      shop.classList.add("demo");
+      setTimeout(() => { shop.classList.add("paid"); confetti(); }, 1600);
+      setTimeout(() => shop.classList.remove("paid"), 3400);
+    }, 4200);
+  }
+
+  // Courbe : un nouveau message arrive
+  const chart = $(".chart");
+  if (chart) every(() => {
+    const p = document.createElement("span");
+    p.className = "ch-plus";
+    p.textContent = "+1";
+    chart.appendChild(p);
+    setTimeout(() => chart.removeChild(p), 1400);
+  }, 2200);
+
+  // Eye-tracking : le regard parcourt le visuel
+  const gStage = $("#heatStage"), gDot = $("#gazeDot");
+  if (gStage && gDot && !reduced) {
+    const PTS = [[30, 26], [44, 30], [42, 51], [36, 56], [22, 74], [78, 75], [74, 72]];
+    let gi = 0, gx = 50, gy = 50, running = false, timer;
+    const place = (x, y) => { gDot.style.left = x + "%"; gDot.style.top = y + "%"; };
+    const trail = (x, y) => {
+      const t = document.createElement("span");
+      t.className = "gaze-trail";
+      t.style.left = x + "%"; t.style.top = y + "%";
+      gStage.appendChild(t);
+      setTimeout(() => gStage.removeChild(t), 1200);
+    };
+    const hop = () => {
+      if (!running) return;
+      const [nx, ny] = PTS[gi++ % PTS.length];
+      const sx = gx, sy = gy, t0 = performance.now(), dur = 260;
+      const step = (t) => {
+        const p = Math.min(1, (t - t0) / dur);
+        const e = 1 - Math.pow(1 - p, 3);
+        gx = sx + (nx - sx) * e; gy = sy + (ny - sy) * e;
+        place(gx, gy);
+        if (p < 1) requestAnimationFrame(step);
+        else { trail(gx, gy); timer = setTimeout(hop, 450 + Math.random() * 600); }
+      };
+      requestAnimationFrame(step);
+    };
+    new IntersectionObserver(([e]) => {
+      running = e.isIntersecting;
+      gDot.classList.toggle("on", running);
+      clearTimeout(timer);
+      if (running) timer = setTimeout(hop, 1800);
+    }, { threshold: 0.3 }).observe(gStage);
   }
 
   onScroll();
