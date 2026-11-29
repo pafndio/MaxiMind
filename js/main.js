@@ -51,7 +51,7 @@
       }),
     { rootMargin: "-45% 0px -50% 0px" }
   );
-  ["studio", "creations", "offres", "tarifs", "academie"].forEach((id) => {
+  ["pouvoirs", "regard", "studio", "creations", "tarifs", "academie"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) spy.observe(el);
   });
@@ -89,7 +89,7 @@
 
   /* ---------- Hero : titre, puces, mots ---------- */
   requestAnimationFrame(() => $(".hero-title").classList.add("in"));
-  $$(".chip").forEach((c, i) => setTimeout(() => c.classList.add("show"), 1100 + i * 650));
+  $$(".chip").forEach((c, i) => setTimeout(() => c.classList.add("show"), 1600 + i * 600));
 
   const words = ["faire vendre.", "capter l'attention.", "créer le désir.", "déclencher l'achat.", "faire vendre."];
   const rot = $(".rot-word");
@@ -202,7 +202,7 @@
     const pv = $("[data-parallax]");
     $(".hero").addEventListener("pointermove", (e) => {
       const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-      pv.style.transform = `perspective(1000px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translate3d(${x * 16}px,${y * 16}px,0)`;
+      pv.style.transform = `perspective(1400px) rotateY(${x * 4}deg) rotateX(${-y * 4}deg) translate3d(${x * 12}px,${y * 10}px,0)`;
     });
 
     $$(".magnetic").forEach((b) => {
@@ -672,6 +672,173 @@
   toastObs.observe($("#tarifs"));
   // pas de rappel si le visiteur est déjà sur l'Académie
   new IntersectionObserver(([e]) => { if (e.isIntersecting) { toastShown = true; toast.classList.remove("show"); } }, { threshold: 0.2 }).observe($("#academie"));
+
+  /* =========== V2 : compteurs, bento, eye-tracking =========== */
+
+  // Compteurs animés
+  const countIO = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    countIO.unobserve(e.target);
+    const el = e.target, end = +el.dataset.count, pre = el.dataset.prefix || "", suf = el.dataset.suffix || "";
+    const t0 = performance.now(), dur = reduced ? 0 : 1600;
+    const step = (t) => {
+      const p = dur ? Math.min(1, (t - t0) / dur) : 1;
+      el.textContent = pre + Math.round(end * (1 - Math.pow(1 - p, 3))) + suf;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  $$("[data-count]").forEach((el) => countIO.observe(el));
+
+  // Lumière qui suit le curseur sur les tuiles + inclinaison
+  $$(".tile").forEach((t) => {
+    t.addEventListener("pointermove", (e) => {
+      const r = t.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      t.style.setProperty("--mx", x * 100 + "%");
+      t.style.setProperty("--my", y * 100 + "%");
+      if (finePointer && !reduced) t.style.transform = `perspective(1000px) rotateY(${(x - 0.5) * 5}deg) rotateX(${(0.5 - y) * 5}deg)`;
+    });
+    t.addEventListener("pointerleave", () => (t.style.transform = ""));
+  });
+
+  // Boucles des tuiles, actives seulement quand la section est visible
+  const loops = [];
+  const every = (fn, ms) => loops.push({ fn, ms, id: null });
+  const startLoops = () => loops.forEach((l) => { if (!l.id) { l.fn(); l.id = setInterval(l.fn, l.ms); } });
+  const stopLoops = () => loops.forEach((l) => { clearInterval(l.id); l.id = null; });
+
+  // Sous-titres vidéo
+  const subs = ["Tourné à Dakar.", "Monté pour TikTok et Reels.", "Sous-titré en français et en wolof.", "Pensé pour une cible précise."];
+  let si = 0;
+  every(() => { $("#plSub").textContent = subs[si++ % subs.length]; }, 2000);
+
+  // Notifications sociales
+  const NOTIFS = [
+    ["💬", "#2EC4B6", "Nouveau message", "« C'est dispo en taille M ? »"],
+    ["🛒", "#F2A93B", "Nouvelle commande", "via WhatsApp Business"],
+    ["❤️", "#E86A92", "Votre Reel décolle", "partagé dans les statuts"],
+    ["➕", "#2EC4B6", "Nouvel abonné", "qui suit aussi vos concurrents"],
+    ["⭐", "#F2A93B", "Nouvel avis 5 étoiles", "« Service rapide, merci ! »"],
+  ];
+  const notifBox = $("#notifs");
+  let ni = 0;
+  every(() => {
+    const [ic, col, t, s] = NOTIFS[ni++ % NOTIFS.length];
+    const n = document.createElement("div");
+    n.className = "notif";
+    n.innerHTML = `<span class="ni" style="background:${col}22;color:${col}">${ic}</span><span><b>${t}</b><small>${s}</small></span>`;
+    n.style.transform = "translateY(-20px)";
+    n.style.opacity = 0;
+    notifBox.prepend(n);
+    [...notifBox.children].forEach((c, i) => {
+      if (i > 3) { notifBox.removeChild(c); return; }
+      requestAnimationFrame(() => {
+        c.style.transform = `translateY(${i * 54}px) scale(${1 - i * 0.04})`;
+        c.style.opacity = i > 2 ? 0 : 1 - i * 0.25;
+      });
+    });
+  }, 1700);
+
+  // Paiement Wave / Orange Money
+  const co = $("#checkout");
+  every(() => { co.classList.add("paid"); setTimeout(() => co.classList.toggle("paid", false), 1800); }, 3600);
+
+  // Prompt R-C-T-F tapé en direct
+  const PROMPTS = [
+    "<b>Rôle :</b> tu es community manager à Dakar.\n<b>Contexte :</b> boutique de wax, cible 25-40 ans.\n<b>Tâche :</b> écris 5 posts pour la Korité.\n<b>Format :</b> 3 lignes + 1 appel à l'action.",
+    "<b>Rôle :</b> tu es assistant commercial.\n<b>Contexte :</b> PME de BTP, client hésitant.\n<b>Tâche :</b> rédige une relance polie.\n<b>Format :</b> email de 80 mots maximum.",
+  ];
+  const pEl = $("#promptType");
+  let pi = 0, pTimer = null;
+  const typePrompt = () => {
+    clearInterval(pTimer);
+    const full = PROMPTS[pi++ % PROMPTS.length];
+    const plainLen = full.replace(/<[^>]+>/g, "").length;
+    let k = 0;
+    pTimer = setInterval(() => {
+      k += 2;
+      let out = "", seen = 0;
+      for (const part of full.split(/(<[^>]+>)/)) {
+        if (part.startsWith("<")) { out += part; continue; }
+        if (seen >= k) break;
+        out += part.slice(0, k - seen);
+        seen += part.length;
+      }
+      pEl.innerHTML = out.replace(/\n/g, "<br>") + '<span class="cur"></span>';
+      if (k >= plainLen) clearInterval(pTimer);
+    }, 35);
+  };
+  every(typePrompt, 9000);
+
+  const bento = $(".bento-section");
+  if (bento) new IntersectionObserver(([e]) => (e.isIntersecting && !reduced ? startLoops() : stopLoops()), { threshold: 0.1 }).observe(bento);
+  if (reduced) loops.forEach((l) => l.fn());
+
+  // Eye-tracking : carte de chaleur simulée
+  const stage = $("#heatStage");
+  const hc = $("#heatCanvas");
+  const HOT = [ // x, y (en % de l'image), rayon (% largeur), intensité
+    [30, 28, 26, 1], [52, 30, 20, 0.7], [40, 52, 20, 0.75], [30, 58, 14, 0.5],
+    [22, 75, 18, 0.85], [78, 75, 15, 0.95], [14, 6, 8, 0.35], [55, 92, 10, 0.25],
+  ];
+  const drawHeat = (progress = 1) => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w) return;
+    hc.width = w; hc.height = h;
+    const ctx = hc.getContext("2d");
+    const off = document.createElement("canvas");
+    off.width = w; off.height = h;
+    const o = off.getContext("2d");
+    HOT.forEach(([x, y, r, a], i) => {
+      const p = Math.max(0, Math.min(1, progress * HOT.length - i * 0.6));
+      if (!p) return;
+      const R = (r / 100) * w * (0.6 + 0.4 * p);
+      const cx = (x / 100) * w, cy = (y / 100) * h;
+      const g = o.createRadialGradient(cx, cy, 0, cx, cy, R);
+      g.addColorStop(0, `rgba(0,0,0,${a * p})`);
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      o.fillStyle = g;
+      o.fillRect(0, 0, w, h);
+    });
+    const img = o.getImageData(0, 0, w, h), d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = Math.min(1, (d[i + 3] / 255) * 1.4);
+      if (v < 0.04) { d[i + 3] = 0; continue; }
+      let r, g, b;
+      if (v < 0.35) { r = 0; g = 120 + v * 380; b = 255 - v * 300; }
+      else if (v < 0.65) { r = (v - 0.35) * 850; g = 255; b = 0; }
+      else { r = 255; g = 255 - (v - 0.65) * 730; b = 0; }
+      d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = 90 + v * 140;
+    }
+    ctx.putImageData(img, 0, 0);
+  };
+  const playHeat = () => {
+    stage.classList.remove("scanning"); void stage.offsetWidth; stage.classList.add("scanning");
+    if (reduced) return drawHeat(1);
+    const t0 = performance.now();
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / 1800);
+      drawHeat(p);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (stage) {
+    const himg = $("img", stage);
+    new IntersectionObserver(([e], obs) => {
+      if (!e.isIntersecting) return;
+      obs.disconnect();
+      himg.complete ? playHeat() : himg.addEventListener("load", playHeat, { once: true });
+    }, { threshold: 0.4 }).observe(stage);
+    addEventListener("resize", () => drawHeat(1));
+    $$(".heat-toggle button").forEach((b) => b.addEventListener("click", () => {
+      $$(".heat-toggle button").forEach((x) => x.classList.toggle("on", x === b));
+      stage.classList.remove("path", "off");
+      if (b.dataset.h !== "heat") stage.classList.add(b.dataset.h);
+      else playHeat();
+    }));
+  }
 
   onScroll();
 })();

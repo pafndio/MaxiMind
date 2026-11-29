@@ -43,9 +43,10 @@
     <span>Maxi<b>Mind</b></span>
   </a>
   <nav class="nav-links" aria-label="Navigation principale">
+    <a href="#pouvoirs">Expertises</a>
+    <a href="#regard">Neuro</a>
     <a href="#studio">Studio IA</a>
     <a href="#creations">Créations</a>
-    <a href="#offres">Offres</a>
     <a href="#tarifs">Tarifs</a>
     <a href="#academie">Académie</a>
   </nav>
@@ -54,6 +55,8 @@
 </header>
 
 <div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="#pouvoirs">Expertises</a>
+  <a href="#regard">Neuromarketing</a>
   <a href="#studio">Studio IA</a>
   <a href="#creations">Créations</a>
   <a href="#offres">Offres</a>
@@ -67,35 +70,45 @@
 <!-- HERO -->
 <section class="hero dark">
   <canvas id="neural" aria-hidden="true"></canvas>
-  <div class="hero-grid wrap">
-    <div class="hero-copy">
-      <p class="eyebrow reveal"><span class="dot"></span> Agence créative · Dakar · Production · Digital · Neuromarketing</p>
-      <h1 class="hero-title">
-        <span class="line"><span class="w">Plaire,</span></span>
-        <span class="line"><span class="w">c'est bien.</span></span>
-        <span class="line gold"><span class="w">Vendre,</span></span>
-        <span class="line gold"><span class="w">c'est mieux.</span></span>
-      </h1>
-      <p class="hero-sub reveal">Vidéo, web, réseaux sociaux et publicité <strong>pensés pour votre cible</strong>, créés avec l'IA et <strong>mesurés chaque mois</strong>. Chaque contenu a un seul travail : <span class="rotator" aria-live="polite"><span class="rot-word">faire vendre.</span></span></p>
-      <div class="hero-ctas reveal">
-        <a href="#contact" class="btn btn-gold btn-lg magnetic">Parlons de votre projet <span aria-hidden="true">→</span></a>
-        <a href="#studio" class="btn btn-ghost btn-lg">Voir l'IA en action</a>
-      </div>
-      <ul class="hero-proof reveal">
-        <li><b>5</b> pôles, 1 objectif</li>
-        <li><b>100 %</b> adapté au marché local</li>
-        <li><b>1</b> rapport de résultats / mois</li>
-      </ul>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap hero-center">
+    <a href="#academie" class="pill-badge reveal"><span class="pb-new">Nouveau</span> MaxiMind Académie · formation IA le 9 janvier <span aria-hidden="true">→</span></a>
+    <h1 class="hero-title">
+      <span class="line"><span class="w">Plaire, c'est bien.</span></span>
+      <span class="line gold"><span class="w">Vendre, c'est mieux.</span></span>
+    </h1>
+    <p class="hero-sub reveal">L'agence créative de Dakar qui associe <strong>neuromarketing</strong> et <strong>intelligence artificielle</strong> pour que chaque contenu ait un seul travail : <span class="rotator" aria-live="polite"><span class="rot-word">faire vendre.</span></span></p>
+    <div class="hero-ctas reveal">
+      <a href="#contact" class="btn btn-gold btn-lg magnetic">Parlons de votre projet <span aria-hidden="true">→</span></a>
+      <a href="#studio" class="btn btn-ghost btn-lg"><span class="live-dot"></span> Tester le Studio IA</a>
     </div>
-    <div class="hero-visual" data-parallax>
-      <div class="halo"></div>
-      <img src="assets/img/hero-m.webp" alt="Le M de MaxiMind, en lumière sur un socle" width="900" height="833" fetchpriority="high">
+
+    <div class="pulse-stage reveal" data-parallax>
+      <svg class="ecg" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ecgG" x1="0" x2="1"><stop offset="0" stop-color="#2EC4B6" stop-opacity="0"/><stop offset=".35" stop-color="#2EC4B6"/><stop offset=".7" stop-color="#F2A93B"/><stop offset="1" stop-color="#FFC56A"/></linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <path class="ecg-path" d="M0 200 H330 L355 200 L372 150 L392 235 L415 90 L440 210 L458 200 H560 L600 180 L660 190 L720 150 L780 160 L850 110 L920 120 L990 60 L1060 70 L1150 20" fill="none" stroke="url(#ecgG)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+        <path class="ecg-head" d="M1112 18 H1152 V58" fill="none" stroke="#FFC56A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+      </svg>
+      <div class="pulse-core">
+        <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+        <img src="assets/img/hero-m.webp" alt="Le M de MaxiMind, en lumière sur un socle" width="900" height="833" fetchpriority="high">
+      </div>
       <div class="chip chip-1"><i class="d t"></i>Nouvelle commande</div>
       <div class="chip chip-2"><i class="d g"></i>Nouveau message</div>
       <div class="chip chip-3"><i class="d t"></i>Nouvel abonné</div>
+      <div class="chip chip-4"><i class="d g"></i>Paiement Wave reçu</div>
     </div>
+
+    <ul class="stats reveal">
+      <li><b data-count="5">0</b><span>pôles d'expertise, 1 objectif</span></li>
+      <li><b data-count="20" data-prefix="12–">0</b><span>publications par mois</span></li>
+      <li><b data-count="48" data-suffix=" h">0</b><span>pour recevoir votre devis</span></li>
+      <li><b data-count="100" data-suffix=" %">0</b><span>pensé pour le marché local</span></li>
+    </ul>
   </div>
-  <a href="#probleme" class="scroll-hint" aria-label="Défiler"><span></span></a>
 </section>
 
 <!-- MARQUEE -->
@@ -105,6 +118,74 @@
     <span>Spots pub &amp; TV</span><i>✦</i><span>Reels &amp; TikTok</span><i>✦</i><span>Sites e-commerce Wave &amp; Orange Money</span><i>✦</i><span>Neuromarketing</span><i>✦</i><span>Publicité Meta · TikTok · Google</span><i>✦</i><span>Community management</span><i>✦</i><span>Motion design</span><i>✦</i><span>Formations IA</span><i>✦</i>
   </div>
 </div>
+
+<!-- BENTO -->
+<section class="section dark bento-section" id="pouvoirs">
+  <div class="aurora soft" aria-hidden="true"><i></i><i></i></div>
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="kicker t">Tout sous un même toit</p>
+      <h2>Une agence qui <span class="grad">produit, diffuse</span><br>et <span class="grad">forme.</span></h2>
+      <p class="lead">Chaque tuile ci-dessous est animée : c'est exactement ce que nous faisons tourner pour nos clients.</p>
+    </div>
+    <div class="bento">
+      <article class="tile t-video reveal" data-tilt>
+        <header><span class="t-ic">▶</span><div><h3>Production vidéo</h3><p>Spots pub, films d'entreprise, Reels, TikTok.</p></div></header>
+        <div class="player">
+          <div class="pl-screen">
+            <span class="rec"><i></i>REC</span>
+            <span class="pl-title">Votre marque<br><em>mérite la lumière.</em></span>
+            <span class="pl-sub" id="plSub"></span>
+            <button class="pl-play" aria-label="Lecture" tabindex="-1">▶</button>
+          </div>
+          <div class="pl-bar"><span></span></div>
+          <div class="pl-tracks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </article>
+
+      <article class="tile t-neuro reveal" data-tilt>
+        <header><span class="t-ic t">◎</span><div><h3>Neuromarketing</h3><p>Ce qui déclenche l'achat, mesuré.</p></div></header>
+        <div class="meters">
+          <div class="meter"><span>Attention</span><i style="--v:92%"></i></div>
+          <div class="meter"><span>Émotion</span><i style="--v:78%"></i></div>
+          <div class="meter"><span>Mémorisation</span><i style="--v:84%"></i></div>
+          <div class="meter"><span>Intention d'achat</span><i style="--v:88%"></i></div>
+        </div>
+      </article>
+
+      <article class="tile t-social reveal" data-tilt>
+        <header><span class="t-ic">♥</span><div><h3>Social media</h3><p>12 à 20 posts par mois, animés pour vous.</p></div></header>
+        <div class="notifs" id="notifs"></div>
+      </article>
+
+      <article class="tile t-shop reveal" data-tilt>
+        <header><span class="t-ic">◧</span><div><h3>Web et e-commerce</h3><p>Paiement Wave et Orange Money.</p></div></header>
+        <div class="checkout" id="checkout">
+          <div class="co-row"><span>Tenue wax · taille M</span><b>19 900 FCFA</b></div>
+          <div class="co-pay"><span class="wave">Wave</span><span class="om">Orange Money</span></div>
+          <div class="co-btn"><span class="co-label">Payer maintenant</span><span class="co-ok">✓ Paiement reçu</span></div>
+        </div>
+      </article>
+
+      <article class="tile t-ads reveal" data-tilt>
+        <header><span class="t-ic t">↗</span><div><h3>Publicité ciblée et mesure</h3><p>Meta, TikTok, Google. Un rapport chaque mois.</p></div></header>
+        <div class="chart">
+          <svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A93B" stop-opacity=".45"/><stop offset="1" stop-color="#F2A93B" stop-opacity="0"/></linearGradient></defs>
+            <path class="ch-area" d="M0 120 L40 112 L80 116 L120 96 L160 100 L200 78 L240 82 L280 56 L320 50 L360 30 L400 18 V140 H0Z" fill="url(#area)"/>
+            <path class="ch-line" d="M0 120 L40 112 L80 116 L120 96 L160 100 L200 78 L240 82 L280 56 L320 50 L360 30 L400 18" fill="none" stroke="#F2A93B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="ch-kpi"><small>Messages WhatsApp reçus</small><b>×<span data-count="3">0</span></b><em>exemple de courbe</em></div>
+        </div>
+      </article>
+
+      <article class="tile t-ai reveal" data-tilt>
+        <header><span class="t-ic t">✦</span><div><h3>Académie IA</h3><p>La méthode R-C-T-F, en une journée.</p></div></header>
+        <div class="prompt-box"><span class="pb-tag">prompt</span><p id="promptType"></p></div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <!-- PROBLÈME -->
 <section class="section sand" id="probleme">
@@ -186,6 +267,38 @@
       <li><b>4</b><div><strong>Un seul appel à l'action</strong><span>Un clic, un canal, zéro hésitation.</span></div></li>
     </ol>
     <p class="fineprint">Exemple illustratif : les chiffres affichés sur les maquettes ne sont pas des résultats clients.</p>
+  </div>
+</section>
+
+<!-- EYE-TRACKING -->
+<section class="section heat-section" id="regard">
+  <div class="wrap heat-grid">
+    <div class="heat-copy reveal">
+      <p class="kicker t">Simulation d'eye-tracking</p>
+      <h2>Où regardent <span class="accent">vos clients</span> ?</h2>
+      <p class="lead">Un client décide en moins de 3 secondes. Nous construisons chaque visuel pour guider son regard : accroche, bénéfice, prix, puis bouton d'action.</p>
+      <div class="heat-toggle" role="group" aria-label="Mode d'affichage">
+        <button type="button" class="on" data-h="heat">Carte de chaleur</button>
+        <button type="button" data-h="path">Parcours du regard</button>
+        <button type="button" data-h="off">Visuel seul</button>
+      </div>
+      <ol class="gaze-list">
+        <li><b>1</b>L'accroche, lue en premier</li>
+        <li><b>2</b>Le bénéfice, qui crée le désir</li>
+        <li><b>3</b>Le prix, qui rassure</li>
+        <li><b>4</b>Le bouton, qui fait agir</li>
+      </ol>
+      <p class="fineprint">Simulation pédagogique, construite sur les principes de lecture des visuels publicitaires.</p>
+    </div>
+    <div class="heat-stage reveal" id="heatStage">
+      <img src="assets/img/v3-community.webp" alt="Visuel MaxiMind : Vous vendez. On gère vos réseaux." width="900" height="1125" loading="lazy">
+      <canvas id="heatCanvas" aria-hidden="true"></canvas>
+      <svg class="gaze" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M30 33 L42 64 L22 93 L78 94" fill="none" stroke="#0F1B2D" stroke-width=".7" stroke-dasharray="2 1.5"/>
+      </svg>
+      <span class="gz g1">1</span><span class="gz g2">2</span><span class="gz g3">3</span><span class="gz g4">4</span>
+      <div class="scan" aria-hidden="true"></div>
+    </div>
   </div>
 </section>
 
