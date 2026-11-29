@@ -964,5 +964,71 @@
     }, { threshold: 0.3 }).observe(gStage);
   }
 
+  /* =========== Créations : mouvement 3D =========== */
+  const gal = $("#gallery");
+  if (gal) {
+    const figs = $$(".g-item", gal);
+    figs.forEach((f, i) => f.style.setProperty("--dl", (-i * 1.7).toFixed(1) + "s"));
+
+    // apparition + ouverture des écrans
+    const gio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("shown"); gio.unobserve(e.target); }
+    }), { threshold: 0.2 });
+    figs.forEach((f) => gio.observe(f));
+
+    // « J'aime »
+    const like = (f) => {
+      const btn = $(".ig-like", f);
+      if (!btn) return;
+      btn.classList.add("on");
+      btn.textContent = "♥";
+      btn.classList.remove("bump"); void btn.offsetWidth; btn.classList.add("bump");
+      f.classList.remove("liked-pop"); void f.offsetWidth; f.classList.add("liked-pop");
+    };
+    $$(".ig-like", gal).forEach((b) => b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const f = b.closest(".g-item");
+      if (b.classList.contains("on")) { b.classList.remove("on"); b.textContent = "♡"; }
+      else like(f);
+    }, true));
+
+    // mouvement 3D : arc, défilement, souris, flottement
+    let gVisible = false, px = 0, py = 0, tpx = 0, tpy = 0;
+    new IntersectionObserver(([e]) => (gVisible = e.isIntersecting), { rootMargin: "100px" }).observe(gal);
+    gal.addEventListener("pointermove", (e) => {
+      tpx = (e.clientX / innerWidth - 0.5) * 2;
+      tpy = (e.clientY / innerHeight - 0.5) * 2;
+    });
+    gal.addEventListener("pointerleave", () => { tpx = tpy = 0; });
+    const objs = figs.map((f) => ({ f, o: $(".g-obj", f), sh: $(".g-shadow", f) }));
+    if (!reduced) (function loop(t) {
+      if (gVisible) {
+        px += (tpx - px) * 0.06;
+        py += (tpy - py) * 0.06;
+        const vw = innerWidth, vh = innerHeight;
+        objs.forEach(({ f, o, sh }, i) => {
+          if (f.classList.contains("hidden")) return;
+          const r = f.getBoundingClientRect();
+          const cx = (r.left + r.width / 2) / vw - 0.5;
+          const cy = (r.top + r.height / 2) / vh - 0.5;
+          const ry = -cx * 34 + Math.sin(t / 1900 + i * 1.3) * 5 + px * 9;
+          const rx = cy * 16 + Math.cos(t / 2300 + i) * 3 - py * 7;
+          const bob = Math.sin(t / 1500 + i * 0.9) * 8;
+          o.style.transform = `translateY(${bob.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          sh.style.setProperty("--ss", (1 - bob / 40).toFixed(3));
+          sh.style.setProperty("--so", (0.85 - bob / 30).toFixed(3));
+        });
+      }
+      requestAnimationFrame(loop);
+    })(0);
+
+    // un « J'aime » de temps en temps
+    if (!reduced) setInterval(() => {
+      if (!gVisible || document.hidden) return;
+      const phones = figs.filter((f) => !f.classList.contains("hidden") && $(".ig-like", f));
+      if (phones.length) like(phones[Math.floor(Math.random() * phones.length)]);
+    }, 2600);
+  }
+
   onScroll();
 })();
