@@ -1030,5 +1030,50 @@
     }, 2600);
   }
 
+  /* =========== Tous les objets : mouvement 3D =========== */
+  const AMP = { s: [10, 7, 5, 3], soft: [12, 7, 5, 4], d: [20, 12, 8, 6] }; // arc, défilement, souris, flottement
+  const o3 = $$("[data-3d]").map((el, i) => ({
+    el, i,
+    a: AMP[el.dataset["3d"]] || AMP.d,
+    edge: el.dataset.edge || "#D9D5E8",
+    vis: false,
+  }));
+  if (o3.length && !reduced) {
+    const vio = new IntersectionObserver((es) => es.forEach((e) => {
+      const o = o3.find((x) => x.el === e.target);
+      if (o) o.vis = e.isIntersecting;
+    }), { rootMargin: "80px" });
+    o3.forEach((o) => vio.observe(o.el));
+    let mx = 0, my = 0, smx = 0, smy = 0;
+    addEventListener("pointermove", (e) => {
+      mx = (e.clientX / innerWidth - 0.5) * 2;
+      my = (e.clientY / innerHeight - 0.5) * 2;
+    }, { passive: true });
+    (function loop3(t) {
+      smx += (mx - smx) * 0.06;
+      smy += (my - smy) * 0.06;
+      const vw = innerWidth, vh = innerHeight;
+      for (const o of o3) {
+        if (!o.vis) continue;
+        const r = o.el.getBoundingClientRect();
+        if (!r.width) continue;
+        const cx = (r.left + r.width / 2) / vw - 0.5;
+        const cy = (r.top + r.height / 2) / vh - 0.5;
+        const [arc, scr, mou, bobA] = o.a;
+        const ry = -cx * arc * 1.6 + Math.sin(t / 2000 + o.i * 1.3) * (arc / 4) + smx * mou;
+        const rx = cy * scr + Math.cos(t / 2400 + o.i) * (scr / 5) - smy * (mou * 0.8);
+        const bob = Math.sin(t / 1600 + o.i * 0.9) * bobA;
+        o.el.style.transform = `perspective(1100px) translateY(${bob.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        // épaisseur visible selon l'angle + ombre portée
+        const sx = -Math.sin(ry * Math.PI / 180) * 1.6, sy = Math.sin(rx * Math.PI / 180) * 1.6 + 0.6;
+        let sh = "";
+        for (let k = 1; k <= 6; k++) sh += `${(sx * k).toFixed(1)}px ${(sy * k).toFixed(1)}px 0 0 ${o.edge},`;
+        sh += `${(sx * 8).toFixed(0)}px ${(26 - bob).toFixed(0)}px 40px -18px rgba(20,20,43,.38)`;
+        o.el.style.setProperty("--edge", sh);
+      }
+      requestAnimationFrame(loop3);
+    })(0);
+  }
+
   onScroll();
 })();

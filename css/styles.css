@@ -1296,3 +1296,13 @@ h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:600;letter-spacing:-.025em}
 
 @media (max-width:900px){.g3d{gap:48px 28px}}
 @media (prefers-reduced-motion:reduce){.lp-lid{transform:none}.ig-media img,.lp-media img,.sweep{animation:none}}
+
+/* =========================================================
+   OBJETS EN MOUVEMENT 3D (comme la galerie)
+   Épaisseur et ombre calculées en direct (--edge)
+   ========================================================= */
+[data-3d]{will-change:transform;box-shadow:var(--ring,0 0 #0000),var(--edge,0 0 #0000)!important;transition:none}
+.compare[data-3d]{--ring:0 0 0 8px var(--ink),0 0 0 9px var(--line)}
+.phone[data-3d]{--ring:inset 0 0 0 1.5px rgba(255,255,255,.18),inset 0 0 0 4px #0d0d1f}
+.pl-screen[data-3d]{border-radius:16px}
+.ch-kpi[data-3d]{position:relative;z-index:2}
