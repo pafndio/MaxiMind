@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Académie IA · MaxiMind</title>
+  <meta name="description" content="Initiation à l'IA pour professionnels, samedi 9 janvier 2027 à Dakar. 1 journée, 6 ateliers, attestation. Dès 40 000 FCFA.">
+  <meta name="theme-color" content="#6C4CF5">
+  <meta property="og:title" content="Académie IA · MaxiMind">
+  <meta property="og:description" content="Initiation à l'IA pour professionnels, samedi 9 janvier 2027 à Dakar. 1 journée, 6 ateliers, attestation. Dès 40 000 FCFA.">
+  <meta property="og:image" content="assets/img/n4-mouvement.webp">
+  <meta property="og:locale" content="fr_SN">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-academie">
+
+<!-- Logo réutilisable -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#F2541A"/><stop offset="1" stop-color="#FF9A3C"/>
+    </linearGradient>
+    <symbol id="logo-m-side" viewBox="0 0 44 36">
+      <path d="M5 31 L12 8 L22 23 L35 7" fill="none" stroke="#B8401A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 6.5 H36 V16.5" fill="none" stroke="#B8401A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="8" r="4" fill="#00806C"/>
+      <circle cx="22" cy="23" r="4" fill="#00806C"/>
+    </symbol>
+    <symbol id="logo-m" viewBox="0 0 44 36">
+      <path d="M5 31 L12 8 L22 23 L35 7" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 6.5 H36 V16.5" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="8" r="4" fill="#00C2A8"/>
+      <circle cx="22" cy="23" r="4" fill="#00C2A8"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<header class="nav" id="nav">
+  <a href="index.html" class="brand" aria-label="MaxiMind, accueil">
+    <svg class="brand-mark"><use href="#logo-m"/></svg>
+    <span>Maxi<b>Mind</b></span>
+  </a>
+  <nav class="nav-links" aria-label="Navigation principale">
+    <a href="agence.html">Agence</a>
+    <a href="academie.html" class="active" aria-current="page">Académie</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <a href="contact.html" class="btn btn-gold btn-sm nav-cta">Parlons-en <span aria-hidden="true">→</span></a>
+  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="index.html">Accueil</a>
+  <a href="agence.html">Agence</a>
+  <a href="academie.html">Académie IA</a>
+  <a href="contact.html" class="btn btn-gold">Parlons-en →</a>
+</div>
+
+<main id="top">
+
+<!-- ACADÉMIE -->
+<section class="section academy" id="academie">
+  <div class="wrap academy-grid">
+    <div class="academy-copy reveal">
+      <p class="academy-top"><span class="logo-inline"><svg><use href="#logo-m"/></svg><span>Maxi<b>Mind</b> Académie</span></span><span class="badge-limit">Places limitées</span></p>
+      <p class="kicker t">Initiation à l'IA</p>
+      <h1 class="acad-title">L'IA pour votre business,<br><span class="accent">en 1 journée.</span></h1>
+      <p class="lead">70 % de pratique, sur <strong>votre</strong> entreprise.</p>
+
+      <div class="date-row">
+        <div class="date-card" data-3d><small>Samedi</small><b>9</b><small>janv. 2027</small></div>
+        <div><strong>9 h – 17 h · Dakar</strong><span>20 places maximum</span></div>
+      </div>
+
+      <div class="countdown" id="countdown" aria-label="Temps restant avant la formation">
+        <div><b data-u="d">00</b><span>jours</span></div>
+        <div><b data-u="h">00</b><span>heures</span></div>
+        <div><b data-u="m">00</b><span>min</span></div>
+        <div><b data-u="s">00</b><span>sec</span></div>
+      </div>
+
+      <div class="academy-price">
+        <div>
+          <small>Lancement · 10 places</small>
+          <p><b>40 000 FCFA</b> <s>50 000</s></p>
+          <span>Entreprise : 100 000 FCFA · 4e place offerte</span>
+        </div>
+        <a href="contact.html?offre=Initiation%20IA%20du%209%20janvier" class="btn btn-gold btn-lg magnetic" id="academyCta" data-offer="Initiation IA du 9 janvier">Je réserve →</a>
+      </div>
+      <p class="pay">Wave ou Orange Money</p>
+    </div>
+
+    <div class="academy-side reveal">
+      <div class="sphere-wrap" data-3d data-edge="#0b0b1c"><img src="assets/img/n1-academie.webp" alt="Affiche MaxiMind Académie : formateur et participants autour de l'IA, à Dakar" loading="lazy" width="900" height="1125" class="sphere"></div>
+      <ul class="takeaways">
+        <li>6 ateliers</li><li>50 prompts</li><li>Attestation</li><li>Suivi J+15</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="program reveal">
+      <h3>Au programme</h3>
+      <ol class="prog-chips">
+        <li>Comprendre l'IA</li><li>Les outils</li><li>Écrire et vendre</li><li>Visuels et vidéos</li><li>Gagner du temps</li><li>Sans risque</li>
+      </ol>
+    </div>
+
+    <div class="academy-more">
+      <article class="mini reveal">
+        <span class="mini-tag free">Gratuit</span>
+        <h4>Masterclass en visio</h4>
+        <p>17 déc. et 5 janv. · 19 h</p>
+        <a href="contact.html?offre=Masterclass%20gratuite" data-offer="Masterclass gratuite" class="link">M'inscrire →</a>
+      </article>
+      <article class="mini reveal">
+        <span class="mini-tag">Niveau 2</span>
+        <h4>IA avancée</h4>
+        <p>30–31 janv. · dès 120 000 FCFA</p>
+        <a href="contact.html?offre=Niveau%202%20IA%20avanc%C3%A9e" data-offer="Niveau 2 IA avancée" class="link">Réserver →</a>
+      </article>
+      <article class="mini reveal">
+        <span class="mini-tag">Entreprises</span>
+        <h4>Vos équipes</h4>
+        <p>Sur mesure · 8 à 15 personnes</p>
+        <a href="contact.html?offre=Formation%20IA%20en%20entreprise" data-offer="Formation IA en entreprise" class="link">Nous contacter →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <a href="index.html" class="brand"><svg class="brand-mark"><use href="#logo-m"/></svg><span>Maxi<b>Mind</b></span></a>
+      <p>L'intelligence en mouvement.</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <a href="index.html">Accueil</a><a href="agence.html">Agence</a><a href="academie.html">Académie</a><a href="contact.html">Contact</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="contact.html" class="wa-link">WhatsApp</a>
+      <span>Dakar, Sénégal</span>
+    </div>
+    <div>
+      <h4>Suivez-nous</h4>
+      <div class="socials">
+        <a href="#" aria-label="Facebook">Fb</a><a href="#" aria-label="Instagram">Ig</a><a href="#" aria-label="LinkedIn">In</a><a href="#" aria-label="TikTok">Tk</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom"><span>© <span id="year">2026</span> MaxiMind SARL · Dakar</span><span>Créé par MaxiMind, avec l'IA.</span></div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Aperçu de la création">
+  <button class="lb-close" aria-label="Fermer">×</button>
+  <button class="lb-nav prev" aria-label="Précédente">‹</button>
+  <img alt="">
+  <button class="lb-nav next" aria-label="Suivante">›</button>
+  <p class="lb-cap"></p>
+</div>
+
+<div class="mobile-bar">
+  <a href="academie.html" class="btn btn-ghost btn-sm">Formation IA</a>
+  <a href="contact.html" class="btn btn-gold btn-sm">Parlons-en →</a>
+</div>
+
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

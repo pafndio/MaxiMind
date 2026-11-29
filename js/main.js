@@ -51,7 +51,7 @@
       }),
     { rootMargin: "-45% 0px -50% 0px" }
   );
-  ["pouvoirs", "regard", "studio", "creations", "tarifs", "academie"].forEach((id) => {
+  [].forEach((id) => {
     const el = document.getElementById(id);
     if (el) spy.observe(el);
   });
@@ -88,13 +88,13 @@
   });
 
   /* ---------- Hero : titre, puces, mots ---------- */
-  requestAnimationFrame(() => $(".hero-title").classList.add("in"));
+  $$(".hero-title").forEach((h) => requestAnimationFrame(() => h.classList.add("in")));
   $$(".chip").forEach((c, i) => setTimeout(() => c.classList.add("show"), 1600 + i * 600));
 
   const words = ["faire vendre.", "capter l'attention.", "créer le désir.", "faire vendre."];
   const rot = $(".rot-word");
   let wi = 0;
-  if (!reduced)
+  if (!reduced && rot)
     setInterval(() => {
       rot.classList.add("out");
       setTimeout(() => {
@@ -215,6 +215,7 @@
   /* ---------- Comparateur Plaire / Vendre ---------- */
   const cmp = $("#compare");
   const handle = $("#handle");
+  if (cmp) {
   const setPos = (pct) => {
     pct = Math.max(0, Math.min(100, pct));
     cmp.style.setProperty("--pos", pct + "%");
@@ -259,6 +260,8 @@
     };
     setTimeout(run, 500);
   }, { threshold: 0.5 }).observe(cmp);
+  }
+
 
   /* ---------- Studio IA (démo) ---------- */
   const SECTORS = {
@@ -365,6 +368,7 @@
     return { s, b, handle, kicker, title, offer, cta, tag, caption: caption.filter(Boolean).join("\n"), levers };
   }
 
+  if ($("#studioForm")) {
   const form = $("#studioForm");
   const state = { sector: "cosmetique", goal: "vendre", tone: "pro" };
   $$(".chips", form).forEach((group) => {
@@ -445,6 +449,8 @@
   $("#generate").addEventListener("click", generate);
   render(compose({ ...state, brand: "" }), false);
   steps.forEach((s) => s.classList.add("done"));
+  }
+
 
   /* ---------- Visionneuse des créations ---------- */
   const items = $$("[data-lb]");
@@ -498,6 +504,7 @@
 
   /* ---------- Tarifs : bascule ---------- */
   const toggle = $(".toggle");
+  if (toggle) {
   const pill = $(".toggle-pill");
   const tBtns = $$("button", toggle);
   const placePill = (btn) => {
@@ -521,10 +528,13 @@
   const initPill = () => placePill($("button.on", toggle));
   document.fonts ? document.fonts.ready.then(initPill) : initPill();
   addEventListener("resize", initPill);
+  }
+
 
   /* ---------- Compte à rebours ---------- */
   const cd = $("#countdown");
   const target = new Date(CONFIG.academyDate).getTime();
+  if (cd) {
   const units = { d: $('[data-u="d"]', cd), h: $('[data-u="h"]', cd), m: $('[data-u="m"]', cd), s: $('[data-u="s"]', cd) };
   const tick = () => {
     let diff = Math.max(0, target - Date.now());
@@ -539,12 +549,14 @@
   };
   tick();
   setInterval(tick, 1000);
+  }
+
 
   /* ---------- Liens « offre » → pré-remplissage du formulaire ---------- */
   const need = $("#needSelect");
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-offer]");
-    if (!a) return;
+    if (!a || !need) return;
     const val = a.dataset.offer;
     let opt = [...need.options].find((o) => o.value === val || o.text === val);
     if (!opt) { opt = new Option(val, val); need.add(opt, 0); }
@@ -552,8 +564,18 @@
     need.animate([{ borderColor: "#6C4CF5", boxShadow: "0 0 0 4px rgba(108,76,245,.3)" }, { boxShadow: "0 0 0 0 rgba(108,76,245,0)" }], { duration: 1600, delay: 600 });
   });
 
+  if (need) {
+    const q = new URLSearchParams(location.search).get("offre");
+    if (q) {
+      let opt = [...need.options].find((o) => o.value === q || o.text === q);
+      if (!opt) { opt = new Option(q, q); need.add(opt, 0); }
+      need.value = opt.value;
+    }
+  }
+
   /* ---------- Formulaire → WhatsApp ---------- */
   const cForm = $("#contactForm");
+  if (cForm) {
   cForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const f = new FormData(cForm);
@@ -576,32 +598,13 @@
       `\n\n(Envoyé depuis le site MaxiMind)`;
     window.open(waLink(text), "_blank", "noopener");
   });
+  }
+
   $$(".wa-link").forEach((a) => {
     a.href = waLink("Bonjour MaxiMind ! J'aimerais parler de mon projet.");
     a.target = "_blank";
     a.rel = "noopener";
   });
-
-  /* ---------- Rappel tarif lancement (une fois par visite) ---------- */
-  const toast = $("#toast");
-  let toastShown = false;
-  try { toastShown = sessionStorage.getItem("mm-toast") === "1"; } catch (_) {}
-  const showToast = () => {
-    if (toastShown || Date.now() > target) return;
-    toastShown = true;
-    try { sessionStorage.setItem("mm-toast", "1"); } catch (_) {}
-    toast.innerHTML = `<span>🎓 <b>Formation IA, 9 janvier :</b> 40 000 FCFA.</span><a href="#academie">Voir →</a><button aria-label="Fermer">×</button>`;
-    toast.classList.add("show");
-    $("button", toast).addEventListener("click", () => toast.classList.remove("show"));
-    $("a", toast).addEventListener("click", () => toast.classList.remove("show"));
-    setTimeout(() => toast.classList.remove("show"), 12000);
-  };
-  const toastObs = new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { setTimeout(showToast, 1200); toastObs.disconnect(); }
-  }, { threshold: 0.3 });
-  toastObs.observe($("#tarifs"));
-  // pas de rappel si le visiteur est déjà sur l'Académie
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) { toastShown = true; toast.classList.remove("show"); } }, { threshold: 0.2 }).observe($("#academie"));
 
   /* =========== V2 : compteurs, bento, eye-tracking =========== */
 
@@ -702,7 +705,7 @@
 
   const bento = $(".bento-section");
   if (bento) new IntersectionObserver(([e]) => (e.isIntersecting && !reduced ? startLoops() : stopLoops()), { threshold: 0.1 }).observe(bento);
-  if (reduced) loops.forEach((l) => l.fn());
+  if (reduced && bento) loops.forEach((l) => l.fn());
 
   // Eye-tracking : carte de chaleur simulée
   const stage = $("#heatStage");
