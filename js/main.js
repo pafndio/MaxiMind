@@ -1146,7 +1146,7 @@
           const x = g.cx + Math.cos(a) * g.R - g.size / 2;
           const y = g.cy + Math.sin(a) * g.R - el.offsetHeight / 2;
           el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(d * 14).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-          el.style.opacity = Math.max(0, Math.min(1, 1.15 - Math.abs(d) * 0.6)).toFixed(3);
+          el.style.opacity = Math.max(0, Math.min(1, d < 0 ? 1 + d * 1.25 : 1.15 - d * 0.6)).toFixed(3);
           el.style.zIndex = 20 - Math.round(Math.abs(d) * 2);
         });
         const lo = Math.max(0, Math.min(N - 1, Math.floor(p))), hi = Math.min(N - 1, lo + 1);
