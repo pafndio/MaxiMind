@@ -996,3 +996,15 @@ select option{background:#fff;color:var(--ink)}
 .toast a{color:var(--violet-d)}
 .toast button{color:var(--muted)}
 .lb-close:hover,.lb-nav:hover{background:var(--violet);color:#fff}
+
+/* Version concise */
+.prog-chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px;counter-reset:p}
+.prog-chips li{counter-increment:p;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-weight:600;font-size:.95rem}
+.prog-chips li::before{content:counter(p);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--ink);font-size:.8rem;font-weight:700}
+.program{margin-top:60px}
+.levers li{align-items:center;padding:16px 18px}
+.levers strong{margin:0}
+.hero .hero-sub{font-size:clamp(1.1rem,1.8vw,1.35rem)}
+.stats{grid-template-columns:repeat(3,1fr);width:min(760px,100%)}
+@media (max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}.stats li:nth-child(3){border-left:1px solid var(--line)}.stats li:nth-child(n+3){border-top:0}}
+@media (max-width:640px){.stats li{padding:16px 10px}.stats span{font-size:.75rem}}

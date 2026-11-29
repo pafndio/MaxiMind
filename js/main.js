@@ -91,7 +91,7 @@
   requestAnimationFrame(() => $(".hero-title").classList.add("in"));
   $$(".chip").forEach((c, i) => setTimeout(() => c.classList.add("show"), 1600 + i * 600));
 
-  const words = ["faire vendre.", "capter l'attention.", "créer le désir.", "déclencher l'achat.", "faire vendre."];
+  const words = ["faire vendre.", "capter l'attention.", "créer le désir.", "faire vendre."];
   const rot = $(".rot-word");
   let wi = 0;
   if (!reduced)
@@ -515,57 +515,6 @@
     mSteps.forEach((s, i) => s.classList.toggle("lit", p >= i / (mSteps.length - 1) - 0.02));
   }
 
-  /* ---------- Quiz ---------- */
-  const QUESTIONS = [
-    "Savez-vous précisément <em>qui</em> achète chez vous, et pourquoi ?",
-    "Publiez-vous au moins <em>3 fois par semaine</em>, chaque semaine ?",
-    "Chaque post contient-il <em>un appel à l'action</em> clair (WhatsApp, lien, appel) ?",
-    "Vos visuels et vidéos sont-ils au niveau des <em>grandes marques</em> ?",
-    "Mesurez-vous chaque mois <em>combien de clients</em> viennent des réseaux ?",
-  ];
-  const qEl = $("#quizQ"), bar = $("#quizBar"), res = $("#quizRes"), answers = $(".quiz-a");
-  let qi = 0, score = 0;
-  const showQ = () => {
-    qEl.classList.remove("swap"); void qEl.offsetWidth; qEl.classList.add("swap");
-    qEl.innerHTML = `<small>Question ${qi + 1} / ${QUESTIONS.length}</small>${QUESTIONS[qi]}`;
-    bar.style.width = (qi / QUESTIONS.length) * 100 + "%";
-  };
-  const finish = () => {
-    bar.style.width = "100%";
-    qEl.hidden = true; answers.hidden = true; res.hidden = false;
-    const pct = Math.round((score / QUESTIONS.length) * 100);
-    let t, p;
-    if (score <= 2) { t = "Votre page vous coûte des clients."; p = "Vos concurrents captent l'attention que vous laissez filer. Bonne nouvelle : c'est là que les progrès sont les plus rapides."; }
-    else if (score <= 4) { t = "De bonnes bases, des ventes qui dorment."; p = "Il manque quelques leviers pour transformer vos abonnés en acheteurs. On vous montre lesquels en 30 minutes."; }
-    else { t = "Bravo, vous êtes dans le haut du panier."; p = "Prochaine étape : passer à l'échelle avec la vidéo, la publicité ciblée et l'IA."; }
-    $("#resTitle").textContent = t;
-    $("#resText").textContent = p;
-    $("#quizCta").dataset.offer = `Audit digital (score au test : ${score}/5)`;
-    let n = 0;
-    const arc = $("#scoreArc");
-    requestAnimationFrame(() => (arc.style.strokeDashoffset = 327 - (327 * pct) / 100));
-    const iv = setInterval(() => {
-      n = Math.min(score, n + 1);
-      $("#scoreTxt").textContent = n + "/5";
-      if (n >= score) clearInterval(iv);
-    }, 200);
-    $("#scoreTxt").textContent = "0/5";
-  };
-  answers.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-a]");
-    if (!b) return;
-    score += +b.dataset.a;
-    qi++;
-    qi < QUESTIONS.length ? showQ() : finish();
-  });
-  $("#quizRestart").addEventListener("click", () => {
-    qi = score = 0;
-    qEl.hidden = false; answers.hidden = false; res.hidden = true;
-    $("#scoreArc").style.strokeDashoffset = 327;
-    showQ();
-  });
-  showQ();
-
   /* ---------- Tarifs : bascule ---------- */
   const toggle = $(".toggle");
   const pill = $(".toggle-pill");
@@ -660,7 +609,7 @@
     if (toastShown || Date.now() > target) return;
     toastShown = true;
     try { sessionStorage.setItem("mm-toast", "1"); } catch (_) {}
-    toast.innerHTML = `<span>🎓 <b>Formation IA du 9 janvier :</b> 40 000 FCFA pour les 10 premières places.</span><a href="#academie">Voir →</a><button aria-label="Fermer">×</button>`;
+    toast.innerHTML = `<span>🎓 <b>Formation IA, 9 janvier :</b> 40 000 FCFA.</span><a href="#academie">Voir →</a><button aria-label="Fermer">×</button>`;
     toast.classList.add("show");
     $("button", toast).addEventListener("click", () => toast.classList.remove("show"));
     $("a", toast).addEventListener("click", () => toast.classList.remove("show"));
