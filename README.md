@@ -17,7 +17,6 @@ puis allez sur http://localhost:8000.
 
 1. **Numéro WhatsApp** : dans `js/main.js`, renseignez `CONFIG.whatsapp` (format international sans `+`, ex. `221771234567`). Tous les boutons et le formulaire de contact envoient un message WhatsApp prérempli.
 2. **Réseaux sociaux** : remplacez les liens `href="#"` du pied de page (Facebook, Instagram, LinkedIn, TikTok) dans `index.html`.
-3. **Créations** : deux visuels de la galerie contiennent encore les mentions `[VOTRE NUMÉRO]` et `[ADRESSE DE LA SALLE]`. Remplacez les fichiers dans `assets/img/` quand les versions finales existent.
 
 ## Structure
 

@@ -1008,3 +1008,10 @@ select option{background:#fff;color:var(--ink)}
 .stats{grid-template-columns:repeat(3,1fr);width:min(760px,100%)}
 @media (max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}.stats li:nth-child(3){border-left:1px solid var(--line)}.stats li:nth-child(n+3){border-top:0}}
 @media (max-width:640px){.stats li{padding:16px 10px}.stats span{font-size:.75rem}}
+
+/* Galerie 6 visuels : 3 affiches + 3 bannières */
+.gallery{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g-item{margin:0}
+.g-item.hidden{display:none}
+@media (max-width:900px){.gallery{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.gallery{grid-template-columns:1fr}}
