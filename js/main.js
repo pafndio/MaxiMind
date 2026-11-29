@@ -446,35 +446,32 @@
   render(compose({ ...state, brand: "" }), false);
   steps.forEach((s) => s.classList.add("done"));
 
-  /* ---------- Galerie : filtres + visionneuse ---------- */
-  const items = $$(".g-item");
-  $$(".filter").forEach((f) =>
-    f.addEventListener("click", () => {
-      $$(".filter").forEach((x) => { x.classList.toggle("on", x === f); x.setAttribute("aria-selected", x === f); });
-      items.forEach((it) => it.classList.toggle("hidden", f.dataset.f !== "all" && it.dataset.cat !== f.dataset.f));
-    })
-  );
-
+  /* ---------- Visionneuse des créations ---------- */
+  const items = $$("[data-lb]");
   const lb = $("#lightbox");
   const lbImg = $("img", lb);
   const lbCap = $(".lb-cap", lb);
   let cur = 0;
-  const visibleItems = () => items.filter((i) => !i.classList.contains("hidden"));
   const show = (idx) => {
-    const v = visibleItems();
-    cur = (idx + v.length) % v.length;
-    const img = $("img", v[cur]);
+    cur = (idx + items.length) % items.length;
+    const img = $("img", items[cur]);
     lbImg.src = img.src;
     lbImg.alt = img.alt;
-    lbCap.textContent = $("figcaption", v[cur]).textContent;
+    lbCap.textContent = items[cur].dataset.cap || "";
   };
-  items.forEach((it) => {
-    it.tabIndex = 0;
-    const open = () => { show(visibleItems().indexOf(it)); lb.hidden = false; document.body.style.overflow = "hidden"; $(".lb-close", lb).focus(); };
-    it.addEventListener("click", open);
-    it.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), open()));
-  });
-  const closeLb = () => { lb.hidden = true; document.body.style.overflow = ""; };
+  const openLb = (idx) => {
+    if (!items.length) return;
+    show(idx);
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (window.__lenis) window.__lenis.stop();
+    $(".lb-close", lb).focus();
+  };
+  const closeLb = () => {
+    lb.hidden = true;
+    document.body.style.overflow = "";
+    if (window.__lenis) window.__lenis.start();
+  };
   $(".lb-close", lb).addEventListener("click", closeLb);
   $(".prev", lb).addEventListener("click", () => show(cur - 1));
   $(".next", lb).addEventListener("click", () => show(cur + 1));
@@ -1073,6 +1070,172 @@
       }
       requestAnimationFrame(loop3);
     })(0);
+  }
+
+  /* =========== Dynamisme : défilement fluide, orbite, roue =========== */
+  const G = window.gsap, ST = window.ScrollTrigger;
+  const motion = !!(G && ST) && !reduced;
+  let lenis = null;
+  if (motion) {
+    G.registerPlugin(ST);
+    if (window.Lenis) {
+      lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true });
+      window.__lenis = lenis;
+      lenis.on("scroll", ST.update);
+      G.ticker.add((t) => lenis.raf(t * 1000));
+      G.ticker.lagSmoothing(0);
+      document.documentElement.style.scrollBehavior = "auto";
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const id = a.getAttribute("href");
+        const t = id.length > 1 && document.querySelector(id);
+        if (!t) return;
+        e.preventDefault();
+        lenis.scrollTo(id === "#top" ? 0 : t, { offset: -70, duration: 1.4, easing: (x) => 1 - Math.pow(1 - x, 4) });
+      });
+    }
+  }
+  const scrollToY = (y) => (lenis ? lenis.scrollTo(y, { duration: 1.5, easing: (x) => 1 - Math.pow(1 - x, 4) }) : scrollTo({ top: y, behavior: "smooth" }));
+
+  // --- Roue des créations (section épinglée)
+  const wStage = $("[data-stage]");
+  let goTo = (i) => { const c = $("#creations"); if (c) scrollToY(c.getBoundingClientRect().top + scrollY - 70); };
+  if (wStage) {
+    const jars = $$(".wj", wStage), panels = $$(".panel", wStage), N = jars.length;
+    const colors = wStage.dataset.colors.split(",");
+    const countEl = $("[data-count-w]", wStage);
+    const W = { p: 0, target: 0, active: -1, g: {} };
+    const setActive = (i) => {
+      if (i === W.active) return;
+      W.active = i;
+      panels.forEach((p, k) => {
+        p.classList.toggle("is-on", k === i);
+        p.classList.toggle("is-past", k < i);
+        p.setAttribute("aria-hidden", String(k !== i));
+      });
+      jars.forEach((j, k) => j.classList.toggle("is-on", k === i));
+      countEl.textContent = String(i + 1).padStart(2, "0");
+    };
+    if (!motion) {
+      wStage.classList.add("static");
+      setActive(0);
+      jars.forEach((j) => j.addEventListener("click", () => openLb(+j.dataset.i)));
+    } else {
+      const measure = () => {
+        const w = wStage.clientWidth, h = wStage.clientHeight;
+        if (w < 900) {
+          const size = w * 0.46, R = w * 1.05;
+          W.g = { R, cx: w / 2, cy: h * 0.72 + R, a0: -Math.PI / 2, step: 0.4, size, grow: 0.35 };
+        } else {
+          const size = Math.min(h * 0.3, w * 0.17), R = Math.min(h * 0.85, w * 0.5);
+          W.g = { R, cx: w * 0.29 - R, cy: h * 0.6, a0: 0, step: 0.62, size, grow: 0.9 };
+        }
+        jars.forEach((j) => (j.style.width = W.g.size + "px"));
+      };
+      const smooth = (x) => x * x * (3 - 2 * x);
+      const render = () => {
+        const g = W.g;
+        W.p += (W.target - W.p) * 0.12;
+        if (Math.abs(W.target - W.p) < 0.0005) W.p = W.target;
+        const p = W.p;
+        jars.forEach((el, i) => {
+          const d = i - p;
+          const a = g.a0 + d * g.step;
+          const sc = 1 + g.grow * smooth(Math.max(0, 1 - Math.abs(d)));
+          const x = g.cx + Math.cos(a) * g.R - g.size / 2;
+          const y = g.cy + Math.sin(a) * g.R - el.offsetHeight / 2;
+          el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(d * 14).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+          el.style.opacity = Math.max(0, Math.min(1, 1.15 - Math.abs(d) * 0.6)).toFixed(3);
+          el.style.zIndex = 20 - Math.round(Math.abs(d) * 2);
+        });
+        const lo = Math.max(0, Math.min(N - 1, Math.floor(p))), hi = Math.min(N - 1, lo + 1);
+        wStage.style.backgroundColor = G.utils.interpolate(colors[lo], colors[hi], p - lo);
+        setActive(Math.max(0, Math.min(N - 1, Math.round(p))));
+      };
+      measure();
+      const wst = ST.create({
+        trigger: wStage, start: "top top", end: () => "+=" + (N - 1) * innerHeight * 0.72,
+        pin: true, anticipatePin: 1,
+        snap: { snapTo: 1 / (N - 1), duration: { min: 0.25, max: 0.7 }, delay: 0.08, ease: "power2.inOut" },
+        onUpdate: (s) => (W.target = s.progress * (N - 1)),
+        onRefresh: measure,
+      });
+      render();
+      G.ticker.add(render);
+      goTo = (i) => scrollToY(wst.start + (wst.end - wst.start) * (i / (N - 1)) + 1);
+      $("[data-prev]", wStage).addEventListener("click", () => goTo(Math.max(0, W.active - 1)));
+      $("[data-next]", wStage).addEventListener("click", () => goTo(Math.min(N - 1, W.active + 1)));
+      jars.forEach((j) => j.addEventListener("click", () => (+j.dataset.i === W.active ? openLb(W.active) : goTo(+j.dataset.i))));
+    }
+  }
+
+  // --- Accueil : créations en orbite autour du M
+  const orbit = $("#orbit");
+  if (orbit) {
+    const orbsE = $$(".orb", orbit), N = orbsE.length, TAU = Math.PI * 2;
+    const cap = $("#orbitCap");
+    const capData = $$(".panel").map((p) => [$(".panel-name", p).textContent, $(".panel-tag", p).textContent]);
+    const st = { angle: Math.PI / 2, intro: motion ? 0 : 1, open: 0, front: 0, vis: true };
+    const g = {};
+    const measure = () => {
+      const box = orbit.parentElement, mob = innerWidth < 900;
+      g.w = box.clientWidth; g.h = box.clientHeight;
+      g.cx = g.w / 2; g.cy = g.h * 0.46;
+      g.rx = Math.min(g.w * (mob ? 0.4 : 0.38), 500);
+      g.ry = g.rx * (mob ? 0.42 : 0.3);
+      g.ow = orbsE[0].offsetWidth; g.oh = orbsE[0].offsetHeight;
+    };
+    const setFront = (i) => {
+      st.front = i;
+      cap.classList.add("swap");
+      setTimeout(() => {
+        const [n, t] = capData[i] || ["", ""];
+        cap.innerHTML = `<b>${n}</b><span>${t}</span>`;
+        cap.classList.remove("swap");
+      }, 220);
+    };
+    measure();
+    addEventListener("resize", measure);
+    new IntersectionObserver(([e]) => (st.vis = e.isIntersecting)).observe(orbit);
+    orbsE.forEach((o) => o.addEventListener("click", () => goTo(+o.dataset.i)));
+    let last = performance.now();
+    (function spinOrbit(now) {
+      const dt = Math.min(64, now - last); last = now;
+      if (st.vis) {
+        const v = lenis ? Math.min(Math.abs(lenis.velocity), 80) : 0;
+        if (!reduced) st.angle += (0.16 + v * 0.02) * dt / 1000;
+        const k = st.intro, o = st.open;
+        const rx = g.rx * (1 + o * 0.8) * k, ry = g.ry * (1 + o * 2) * k;
+        let best = -9, front = 0;
+        orbsE.forEach((el, i) => {
+          const th = st.angle + i * (TAU / N);
+          const s = Math.sin(th), depth = (s + 1) / 2;
+          const x = g.cx + Math.cos(th) * rx - g.ow / 2;
+          const y = g.cy + s * ry - g.oh / 2;
+          el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(-Math.cos(th) * 8).toFixed(1)}deg) scale(${(0.58 + 0.42 * depth).toFixed(3)})`;
+          el.style.zIndex = s > 0.05 ? 6 : 1;
+          el.style.opacity = ((0.4 + 0.6 * depth) * Math.min(1, k * 1.3) * (1 - o * 0.9)).toFixed(3);
+          if (s > best) { best = s; front = i; }
+        });
+        if (front !== st.front && k > 0.6) setFront(front);
+      }
+      requestAnimationFrame(spinOrbit);
+    })(last);
+    if (motion) {
+      G.to(st, { intro: 1, duration: 2.2, ease: "expo.out", delay: 0.3 });
+      G.to(st, { open: 1, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    }
+  }
+
+  // --- Mots qui s'allument au défilement
+  if (motion) {
+    $$(".lead").forEach((el) => {
+      if (el.children.length || el.closest(".stage")) return;
+      el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="wd">${w}</span>`).join(" ");
+      G.to($$(".wd", el), { opacity: 1, stagger: 0.08, ease: "none", scrollTrigger: { trigger: el, start: "top 88%", end: "bottom 60%", scrub: true } });
+    });
+    addEventListener("load", () => ST.refresh());
   }
 
   onScroll();

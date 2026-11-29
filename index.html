@@ -85,6 +85,15 @@
     </div>
 
     <div class="pulse-stage reveal">
+      <div class="orbit" id="orbit" aria-label="Nos créations">
+        <button type="button" class="orb" data-i="0" aria-label="Voir : La lumière"><img src="assets/img/v5-lumiere.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></button>
+        <button type="button" class="orb" data-i="1" aria-label="Voir : Être choisi"><img src="assets/img/v6-etre-vu.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></button>
+        <button type="button" class="orb" data-i="2" aria-label="Voir : L'intelligence"><img src="assets/img/v7-intelligence.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></button>
+        <button type="button" class="orb" data-i="3" aria-label="Voir : Page morte ?"><img src="assets/img/v8-page-morte.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></button>
+        <button type="button" class="orb" data-i="4" aria-label="Voir : L'IA en 1 jour"><img src="assets/img/v9-ia-1-jour.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></button>
+        <button type="button" class="orb" data-i="5" aria-label="Voir : Plaire ≠ Vendre"><img src="assets/img/v10-erreur-1.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="orbit-cap" id="orbitCap" aria-live="polite"><b>La lumière</b><span>Campagne agence · Rendu 3D</span></p>
       <div class="pulse-core">
         <span class="core-disc"><i class="disc-shine"></i></span>
         <div class="m3d" id="m3d" role="img" aria-label="Logo MaxiMind en 3D"><div class="m3d-stack" id="m3dStack"></div></div>
@@ -335,112 +344,62 @@
 </section>
 
 <!-- CRÉATIONS -->
-<section class="section dark" id="creations">
-  <div class="wrap">
-    <div class="section-head split reveal">
+<section class="wheel-sec" id="creations" aria-label="Nos créations">
+  <div class="stage" data-stage data-colors="#EEE9FF,#FFEFE3,#E3F7F3,#FFF3D1,#E6EEFF,#FBEAF0">
+    <div class="wrap stage-head">
       <div>
         <p class="kicker">Portfolio · créé avec l'IA</p>
         <h2>Nos créations <span class="accent">parlent.</span></h2>
       </div>
-      <div class="filters" role="tablist" aria-label="Filtrer les créations">
-        <button class="filter on" data-f="all" role="tab" aria-selected="true">Tout</button>
-        <button class="filter" data-f="agence" role="tab" aria-selected="false">Agence</button>
-        <button class="filter" data-f="social" role="tab" aria-selected="false">Social media</button>
-        <button class="filter" data-f="academie" role="tab" aria-selected="false">Académie</button>
-      </div>
+      <p class="stage-count"><b data-count-w>01</b> / 06</p>
     </div>
-    <div class="gallery g3d" id="gallery">
-      <figure class="g-item tall" data-cat="agence">
-        <div class="g-obj">
-          <div class="dev phone-d">
-            <span class="pd-island"></span>
-            <div class="pd-screen">
-              <div class="ig-head"><span class="ig-av"><svg viewBox="0 0 44 36"><use href="#logo-m"/></svg></span><span><b>maximind.sn</b><small>Sponsorisé</small></span><i>•••</i></div>
-              <div class="ig-media"><img loading="lazy" src="assets/img/v5-lumiere.webp" alt="Affiche 3D : Votre marque mérite la lumière." width="900" height="1125"><span class="ig-heart" aria-hidden="true">♥</span><i class="sweep" aria-hidden="true"></i></div>
-              <div class="ig-bar"><button type="button" class="ig-like" aria-label="J'aime">♡</button><span>💬</span><span>➤</span><span class="ig-save">🔖</span></div>
-              <p class="ig-cap"><b>maximind.sn</b> Votre marque mérite la lumière ✨</p>
-            </div>
-          </div>
-          <span class="g-shadow" aria-hidden="true"></span>
-        </div>
-        <figcaption>Campagne 2027 · Rendu 3D</figcaption>
-      </figure>
-      <figure class="g-item tall" data-cat="social">
-        <div class="g-obj">
-          <div class="dev phone-d">
-            <span class="pd-island"></span>
-            <div class="pd-screen">
-              <div class="ig-head"><span class="ig-av"><svg viewBox="0 0 44 36"><use href="#logo-m"/></svg></span><span><b>maximind.sn</b><small>Sponsorisé</small></span><i>•••</i></div>
-              <div class="ig-media"><img loading="lazy" src="assets/img/v6-etre-vu.webp" alt="Affiche : Être vu. Être choisi." width="900" height="1125"><span class="ig-heart" aria-hidden="true">♥</span><i class="sweep" aria-hidden="true"></i></div>
-              <div class="ig-bar"><button type="button" class="ig-like" aria-label="J'aime">♡</button><span>💬</span><span>➤</span><span class="ig-save">🔖</span></div>
-              <p class="ig-cap"><b>maximind.sn</b> Être vu. Être choisi. 📲</p>
-            </div>
-          </div>
-          <span class="g-shadow" aria-hidden="true"></span>
-        </div>
-        <figcaption>Social media · « Être vu. Être choisi. »</figcaption>
-      </figure>
-      <figure class="g-item tall" data-cat="academie">
-        <div class="g-obj">
-          <div class="dev phone-d">
-            <span class="pd-island"></span>
-            <div class="pd-screen">
-              <div class="ig-head"><span class="ig-av"><svg viewBox="0 0 44 36"><use href="#logo-m"/></svg></span><span><b>maximind.sn</b><small>Sponsorisé</small></span><i>•••</i></div>
-              <div class="ig-media"><img loading="lazy" src="assets/img/v7-intelligence.webp" alt="Affiche 3D : L'intelligence, en mouvement." width="900" height="1125"><span class="ig-heart" aria-hidden="true">♥</span><i class="sweep" aria-hidden="true"></i></div>
-              <div class="ig-bar"><button type="button" class="ig-like" aria-label="J'aime">♡</button><span>💬</span><span>➤</span><span class="ig-save">🔖</span></div>
-              <p class="ig-cap"><b>maximind.sn</b> Formation IA · 9 janvier 🎓</p>
-            </div>
-          </div>
-          <span class="g-shadow" aria-hidden="true"></span>
-        </div>
-        <figcaption>Académie · Rendu 3D</figcaption>
-      </figure>
-      <figure class="g-item wide" data-cat="social">
-        <div class="g-obj">
-          <div class="dev laptop-d">
-            <div class="lp-lid">
-              <div class="lp-screen">
-                <div class="lp-bar"><i></i><i></i><i></i><span>maximind.sn/social</span></div>
-                <div class="lp-media"><img loading="lazy" src="assets/img/v8-page-morte.webp" alt="Bannière : 0 like ? Ta page est morte ?" width="1280" height="720"><i class="sweep" aria-hidden="true"></i></div>
-              </div>
-            </div>
-            <div class="lp-base"><span></span></div>
-          </div>
-          <span class="g-shadow" aria-hidden="true"></span>
-        </div>
-        <figcaption>Accroche « choc »</figcaption>
-      </figure>
-      <figure class="g-item wide" data-cat="academie">
-        <div class="g-obj">
-          <div class="dev laptop-d">
-            <div class="lp-lid">
-              <div class="lp-screen">
-                <div class="lp-bar"><i></i><i></i><i></i><span>maximind.sn/academie</span></div>
-                <div class="lp-media"><img loading="lazy" src="assets/img/v9-ia-1-jour.webp" alt="Bannière : L'IA en 1 jour." width="1280" height="720"><i class="sweep" aria-hidden="true"></i></div>
-              </div>
-            </div>
-            <div class="lp-base"><span></span></div>
-          </div>
-          <span class="g-shadow" aria-hidden="true"></span>
-        </div>
-        <figcaption>Académie · « Zéro technique »</figcaption>
-      </figure>
-      <figure class="g-item wide" data-cat="agence">
-        <div class="g-obj">
-          <div class="dev laptop-d">
-            <div class="lp-lid">
-              <div class="lp-screen">
-                <div class="lp-bar"><i></i><i></i><i></i><span>maximind.sn/neuro</span></div>
-                <div class="lp-media"><img loading="lazy" src="assets/img/v10-erreur-1.webp" alt="Bannière : L'erreur n°1, plaire n'est pas vendre." width="1280" height="720"><i class="sweep" aria-hidden="true"></i></div>
-              </div>
-            </div>
-            <div class="lp-base"><span></span></div>
-          </div>
-          <span class="g-shadow" aria-hidden="true"></span>
-        </div>
-        <figcaption>Neuromarketing · « L'erreur n° 1 »</figcaption>
-      </figure>
+    <div class="wheel" data-wheel>
+      <button type="button" class="wj" data-i="0" data-lb data-cap="Campagne agence · Rendu 3D" aria-label="La lumière"><img src="assets/img/v5-lumiere.webp" alt="Affiche 3D : Votre marque mérite la lumière." loading="lazy" decoding="async"></button>
+      <button type="button" class="wj" data-i="1" data-lb data-cap="Social media" aria-label="Être choisi"><img src="assets/img/v6-etre-vu.webp" alt="Affiche : Être vu. Être choisi." loading="lazy" decoding="async"></button>
+      <button type="button" class="wj" data-i="2" data-lb data-cap="Académie IA · Rendu 3D" aria-label="L'intelligence"><img src="assets/img/v7-intelligence.webp" alt="Affiche 3D : L'intelligence, en mouvement." loading="lazy" decoding="async"></button>
+      <button type="button" class="wj" data-i="3" data-lb data-cap="Accroche choc" aria-label="Page morte ?"><img src="assets/img/v8-page-morte.webp" alt="Bannière : 0 like ? Ta page est morte ?" loading="lazy" decoding="async"></button>
+      <button type="button" class="wj" data-i="4" data-lb data-cap="Académie · Zéro technique" aria-label="L'IA en 1 jour"><img src="assets/img/v9-ia-1-jour.webp" alt="Bannière : L'IA en 1 jour." loading="lazy" decoding="async"></button>
+      <button type="button" class="wj" data-i="5" data-lb data-cap="Neuromarketing" aria-label="Plaire ≠ Vendre"><img src="assets/img/v10-erreur-1.webp" alt="Bannière : L'erreur n°1, plaire n'est pas vendre." loading="lazy" decoding="async"></button>
     </div>
+    <div class="panels">
+      <article class="panel" aria-hidden="true">
+        <p class="panel-tag">Campagne agence · Rendu 3D</p>
+        <h3 class="panel-name">La lumière</h3>
+        <p class="panel-body">Un objet iconique, une lumière de studio : la marque devient désirable.</p>
+        <p class="panel-notes"><span>Leviers</span>Attention · Désir</p>
+      </article>
+      <article class="panel" aria-hidden="true">
+        <p class="panel-tag">Social media</p>
+        <h3 class="panel-name">Être choisi</h3>
+        <p class="panel-body">Le téléphone au centre, les notifications autour : le résultat avant la promesse.</p>
+        <p class="panel-notes"><span>Leviers</span>Preuve · Projection</p>
+      </article>
+      <article class="panel" aria-hidden="true">
+        <p class="panel-tag">Académie IA · Rendu 3D</p>
+        <h3 class="panel-name">L'intelligence</h3>
+        <p class="panel-body">Une sphère neuronale pour rendre l'IA concrète et rassurante.</p>
+        <p class="panel-notes"><span>Leviers</span>Curiosité · Confiance</p>
+      </article>
+      <article class="panel" aria-hidden="true">
+        <p class="panel-tag">Accroche choc</p>
+        <h3 class="panel-name">Page morte ?</h3>
+        <p class="panel-body">Une question qui pique, une courbe qui repart : la peur de perdre fait agir.</p>
+        <p class="panel-notes"><span>Leviers</span>Aversion à la perte</p>
+      </article>
+      <article class="panel" aria-hidden="true">
+        <p class="panel-tag">Académie · Zéro technique</p>
+        <h3 class="panel-name">L'IA en 1 jour</h3>
+        <p class="panel-body">Zéro jargon, une promesse chiffrée : la simplicité déclenche l'inscription.</p>
+        <p class="panel-notes"><span>Leviers</span>Simplicité · Promesse</p>
+      </article>
+      <article class="panel" aria-hidden="true">
+        <p class="panel-tag">Neuromarketing</p>
+        <h3 class="panel-name">Plaire ≠ Vendre</h3>
+        <p class="panel-body">Deux mots, un symbole : notre méthode résumée en une image.</p>
+        <p class="panel-notes"><span>Leviers</span>Contraste · Mémorisation</p>
+      </article>
+    </div>
+    <div class="stage-nav"><button type="button" data-prev aria-label="Création précédente">←</button><button type="button" data-next aria-label="Création suivante">→</button></div>
   </div>
 </section>
 
@@ -681,6 +640,9 @@
 <!-- Toast « preuve » -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
