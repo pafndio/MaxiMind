@@ -1131,3 +1131,113 @@ select option{background:#fff;color:var(--ink)}
 }
 
 @media (max-width:640px){.pulse-stage .chip-2{display:none}.pulse-stage .chip-3{left:auto;right:0;bottom:4%}}
+
+/* =========================================================
+   VERSION MINIMALISTE — blanc, espace, 1 couleur de marque,
+   1 couleur d'action, cartes plates, aucun effet décoratif
+   ========================================================= */
+:root{
+  --bg:#FFFFFF;
+  --soft:#F6F6F9;
+  --line:#E7E7EE;
+  --shadow:none;
+}
+body{background:#fff}
+body::after{display:none}
+.section{padding:clamp(72px,9vw,120px) 0}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:600;letter-spacing:-.025em}
+.kicker{font-size:.74rem;letter-spacing:.14em;color:var(--violet)!important;margin-bottom:14px}
+.lead{font-size:1.05rem;margin-top:14px}
+.grad,.hero-title .gold .w{background:none!important;-webkit-text-fill-color:currentColor;color:var(--violet)!important;animation:none!important}
+.accent,.academy .accent{color:var(--violet)!important}
+
+/* Fonds : blanc / gris très clair, sans dégradé */
+.hero,.dark,.bento-section,.compare-section,.studio-section,#creations,#tarifs,.contact{background:#fff!important}
+.bento-section,.heat-section,.studio-section,#faq,.academy{background:var(--soft)!important}
+.studio-section::before{display:none}
+
+/* Boutons plats */
+.btn{font-weight:600;border-radius:12px;box-shadow:none!important;text-shadow:none!important;transform:none!important}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#F2591A}
+.btn-ghost,.btn-outline-light,.btn-outline{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover,.btn-outline-light:hover,.btn-outline:hover{border-color:var(--ink);color:var(--ink);background:#fff}
+.btn-dark{background:var(--ink)}
+#generate::after{display:none}
+
+/* Navigation : barre simple */
+.nav{inset:0 0 auto;width:100%;border-radius:0;padding:14px max(20px,calc((100% - 1200px)/2));background:rgba(255,255,255,.96)!important;border:0;border-bottom:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none}
+.nav.hide{transform:none}
+.nav-links a{opacity:1;color:var(--muted)}
+.nav-links a:hover,.nav-links a.active{color:var(--ink)}
+.nav-links a::after{bottom:-19px}
+
+/* Accueil */
+.hero{min-height:0;padding:150px 0 80px}
+.hero .hero-title{font-size:clamp(2.4rem,6vw,4.8rem);font-weight:600;letter-spacing:-.035em}
+.pill-badge{box-shadow:none;background:#fff;border:1px solid var(--line)}
+.pb-new{background:var(--soft);color:var(--violet)}
+.pulse-stage{height:clamp(220px,26vw,300px);margin-top:48px}
+.pulse-core{width:clamp(200px,22vw,270px)}
+.core-disc{inset:8%;background:var(--soft);box-shadow:none;border:1px solid var(--line)}
+.disc-shine,.m3d-shadow,.halo{display:none}
+.stats{background:none;border:0;box-shadow:none;margin-top:40px;border-top:1px solid var(--line);border-radius:0}
+.stats li{border-left:0!important;padding:22px 10px 0;align-items:center;text-align:center}
+.stats b{background:none;-webkit-text-fill-color:currentColor;color:var(--ink);font-weight:600}
+
+/* Cartes plates à fine bordure */
+.tile,.price-card,.levers li,.caption-card,.studio-panel,.studio-out,.contact-form,.mini,.program,.countdown div,.academy-price,.quiz{background:#fff!important;border:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none}
+.tile::before{display:none}
+.tile,.g-item,[data-tilt3d],.price-card,.mini{transform:none!important}
+[data-tilt3d]::after{display:none}
+.t-ic,.t-ic.t{background:var(--soft);border:0;color:var(--violet)}
+.g-item{box-shadow:none;border:1px solid var(--line)}
+.g-item:hover img{transform:none}
+.post,.poster{box-shadow:none}
+.compare{box-shadow:0 0 0 8px var(--ink),0 0 0 9px var(--line)}
+.heat-stage{box-shadow:none;border:1px solid var(--line)}
+.phone{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18),inset 0 0 0 4px #0d0d1f}
+
+/* Tarifs : carte recommandée sobre */
+.price-card.featured{background:#fff!important;color:var(--ink);border:2px solid var(--violet)!important;transform:none}
+.price-card.featured ul{color:var(--ink)}
+.price-card.featured .p-for,.price-card.featured .p-amt small,.price-card.featured .p-amt span{color:var(--muted)}
+.price-card.featured li::before{background-color:rgba(0,194,168,.15)}
+.ribbon{background:var(--violet);color:#fff}
+.toggle{background:var(--soft);border:0}
+
+/* Académie : sur fond clair */
+.academy{color:var(--ink)}
+.academy .kicker.t,.academy .logo-inline b{color:var(--violet)}
+.academy .lead,.academy .lead strong{color:var(--muted)}
+.academy .lead strong{color:var(--ink)}
+.date-row span,.countdown span,.academy-price span,.academy-price p s,.pay,.mini p{color:var(--muted)}
+.date-card{border:1px solid var(--line)}
+.badge-limit{background:var(--soft);color:var(--violet)}
+.academy-price small{color:var(--violet)}
+.sphere-wrap .sphere{box-shadow:none;border-radius:20px}
+.takeaways li{background:#fff;border-color:var(--line)}
+.prog-chips li{background:#fff;border-color:var(--line)}
+.prog-chips li::before{background:var(--soft);color:var(--violet)}
+.mini-tag,.mini-tag.free{background:var(--soft);color:var(--violet)}
+.academy .link,.link{color:var(--violet)}
+.mini:hover{border-color:var(--violet)!important}
+
+/* Divers */
+.levers b,.gaze-list b,.gz,legend span{background:var(--ink);color:#fff}
+.pin{background:var(--ink);color:#fff;box-shadow:none;animation:none}
+.chip-opt.on,.filter.on,.heat-toggle button.on{background:var(--ink);border-color:var(--ink)}
+.toggle-pill{background:var(--ink)}
+.filters,.heat-toggle{background:var(--soft);border:0}
+.faq summary::after{background-color:var(--ink)}
+.footer{background:#fff;color:var(--muted);border-top:1px solid var(--line)}
+.footer .brand,.footer h4{color:var(--ink)}
+.footer .brand b{color:var(--violet)}
+.socials a{color:var(--ink);border-color:var(--line)}
+.foot-bottom{border-color:var(--line)}
+.mobile-bar{box-shadow:none}
+.toast{box-shadow:0 10px 30px -15px rgba(20,20,43,.3)}
+.marquee,.cursor-glow,.scroll-progress{display:none}
+/* Alternance blanc / gris */
+.studio-section,#faq,#tarifs{background:#fff!important}
+#creations,.contact{background:var(--soft)!important}

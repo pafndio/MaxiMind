@@ -25,7 +25,7 @@
 
   /* ---------- Nav : état, masquage, lien actif ---------- */
   const nav = $("#nav");
-  const progress = $(".scroll-progress");
+  const progress = $(".scroll-progress") || document.createElement("i");
   const mobileBar = $(".mobile-bar");
   let lastY = 0;
   const onScroll = () => {
@@ -189,23 +189,7 @@
 
   /* ---------- Halo du curseur + parallaxe + boutons magnétiques ---------- */
   if (finePointer && !reduced) {
-    const glow = $(".cursor-glow");
-    let gx = -999, gy = -999, tx = gx, ty = gy;
-    addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; });
-    (function loop() {
-      gx += (tx - gx) * 0.12;
-      gy += (ty - gy) * 0.12;
-      glow.style.transform = `translate3d(${gx}px,${gy}px,0)`;
-      requestAnimationFrame(loop);
-    })();
-
-    const pv = $("[data-parallax]");
-    $(".hero").addEventListener("pointermove", (e) => {
-      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-      pv.style.transform = `perspective(1400px) rotateY(${x * 4}deg) rotateX(${-y * 4}deg) translate3d(${x * 12}px,${y * 10}px,0)`;
-    });
-
-    $$(".magnetic").forEach((b) => {
+    if (false) $$(".magnetic").forEach((b) => {
       b.addEventListener("pointermove", (e) => {
         const r = b.getBoundingClientRect();
         const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
@@ -792,6 +776,7 @@
 
   // Inclinaison 3D + reflet de lumière
   $$("[data-tilt3d]").forEach((el) => {
+    return; // minimaliste : pas d'inclinaison
     const max = el.dataset.tilt3d === "soft" ? 4 : 9;
     if (!finePointer || reduced) return;
     el.addEventListener("pointermove", (e) => {
