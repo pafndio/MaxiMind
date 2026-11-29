@@ -23,7 +23,7 @@ puis allez sur http://localhost:8000.
 
 ```
 index.html          page unique
-css/styles.css      styles (charte : #0F1B2D, #F2A93B, #2EC4B6, #F7F3EC · Space Grotesk + Inter)
+css/styles.css      styles, thème « Soleil de Dakar » en fin de fichier (violet #6C4CF5, orange action #FF6B2C, turquoise #00C2A8, jaune #FFC93C, fond #FFFBF5)
 js/main.js          interactions (studio IA, comparateur, quiz, compte à rebours, galerie…)
 assets/img/         visuels de la marque (WebP)
 assets/favicon.svg  icône

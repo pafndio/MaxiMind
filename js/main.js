@@ -145,7 +145,7 @@
           const d = Math.hypot(p.x - q.x, p.y - q.y);
           if (d < max) {
             const a = (1 - d / max) * 0.35;
-            ctx.strokeStyle = p.g || q.g ? `rgba(242,169,59,${a})` : `rgba(46,196,182,${a})`;
+            ctx.strokeStyle = p.g || q.g ? `rgba(108,76,245,${a})` : `rgba(0,194,168,${a})`;
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -155,10 +155,10 @@
         }
         const md = Math.hypot(mouse.x - p.x, mouse.y - p.y);
         if (md < 200) {
-          ctx.strokeStyle = `rgba(242,169,59,${(1 - md / 200) * 0.5})`;
+          ctx.strokeStyle = `rgba(108,76,245,${(1 - md / 200) * 0.5})`;
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
-        ctx.fillStyle = p.g ? "#F2A93B" : "#2EC4B6";
+        ctx.fillStyle = p.g ? "#6C4CF5" : "#00C2A8";
         ctx.shadowColor = ctx.fillStyle;
         ctx.shadowBlur = p.g ? 10 : 6;
         ctx.beginPath();
@@ -279,42 +279,42 @@
   /* ---------- Studio IA (démo) ---------- */
   const SECTORS = {
     cosmetique: {
-      label: "Cosmétique", c1: "#F2A93B", c2: "#2EC4B6", bg1: "#2a1d2f", bg2: "#0f1424",
+      label: "Cosmétique", c1: "#FFD23F", c2: "#FFE1EE", bg1: "#FF4F8B", bg2: "#A3166B",
       product: "sérum éclat", benefit: "Une peau qui <em>brille</em>, naturellement.",
       price: [15000, 11900], tags: "#beaute #skincare #dakar #glow",
       abonne: "3 erreurs qui <em>ternissent</em> votre peau.",
       event: "Atelier beauté : <em>votre routine</em> en 1 h.",
     },
     restaurant: {
-      label: "Restaurant", c1: "#FF8A3D", c2: "#F2C14E", bg1: "#2b1a12", bg2: "#110c0a",
+      label: "Restaurant", c1: "#FFE066", c2: "#FFF1D6", bg1: "#FF6B2C", bg2: "#B8320A",
       product: "menu thiéboudiène", benefit: "Le vrai goût de <em>chez nous</em>, livré chaud.",
       price: [5000, 3900], tags: "#dakarfood #thieb #livraison #miam",
       abonne: "La recette que <em>tout Dakar</em> nous demande.",
       event: "Soirée dibi : <em>samedi, on vous attend.</em>",
     },
     mode: {
-      label: "Mode", c1: "#F2A93B", c2: "#E86A92", bg1: "#1b1a2e", bg2: "#0c0b17",
+      label: "Mode", c1: "#FFD23F", c2: "#B5FFF2", bg1: "#8B5CF6", bg2: "#4527C9",
       product: "collection wax", benefit: "Votre tenue de fête, <em>livrée en 24 h.</em>",
       price: [25000, 19900], tags: "#modeafricaine #wax #dakar #tabaski",
       abonne: "Comment porter le wax <em>au bureau.</em>",
       event: "Vente privée : <em>-30 % ce samedi.</em>",
     },
     ecole: {
-      label: "École", c1: "#2EC4B6", c2: "#F2A93B", bg1: "#10283a", bg2: "#08131f",
+      label: "École", c1: "#FFD23F", c2: "#DDE8FF", bg1: "#2F7BFF", bg2: "#0B3FB0",
       product: "inscription", benefit: "Leur avenir commence <em>à la rentrée.</em>",
       price: [100000, 75000], tags: "#education #rentree #dakar #ecole",
       abonne: "5 conseils pour <em>réussir son année.</em>",
       event: "Portes ouvertes : <em>venez nous rencontrer.</em>",
     },
     clinique: {
-      label: "Clinique", c1: "#2EC4B6", c2: "#7AD3FF", bg1: "#0e2a33", bg2: "#071419",
+      label: "Clinique", c1: "#FFE066", c2: "#E0FFF8", bg1: "#00B39B", bg2: "#00685A",
       product: "bilan de santé", benefit: "Votre santé, <em>sans attendre.</em>",
       price: [45000, 35000], tags: "#sante #prevention #dakar #bienetre",
       abonne: "Les 4 signes à <em>ne jamais ignorer.</em>",
       event: "Journée dépistage <em>gratuite</em> ce samedi.",
     },
     immobilier: {
-      label: "Immobilier", c1: "#F2A93B", c2: "#2EC4B6", bg1: "#1c2433", bg2: "#0b0f18",
+      label: "Immobilier", c1: "#FFC93C", c2: "#B5FFF2", bg1: "#2E2E66", bg2: "#14142B",
       product: "appartement F3", benefit: "Votre F3 aux Almadies, <em>clé en main.</em>",
       price: [0, 0], tags: "#immobilier #dakar #almadies #investir",
       abonne: "Acheter à Dakar : <em>les 3 pièges</em> à éviter.",
@@ -619,7 +619,7 @@
     let opt = [...need.options].find((o) => o.value === val || o.text === val);
     if (!opt) { opt = new Option(val, val); need.add(opt, 0); }
     need.value = opt.value;
-    need.animate([{ borderColor: "#F2A93B", boxShadow: "0 0 0 4px rgba(242,169,59,.3)" }, { boxShadow: "0 0 0 0 rgba(242,169,59,0)" }], { duration: 1600, delay: 600 });
+    need.animate([{ borderColor: "#6C4CF5", boxShadow: "0 0 0 4px rgba(108,76,245,.3)" }, { boxShadow: "0 0 0 0 rgba(108,76,245,0)" }], { duration: 1600, delay: 600 });
   });
 
   /* ---------- Formulaire → WhatsApp ---------- */
@@ -715,11 +715,11 @@
 
   // Notifications sociales
   const NOTIFS = [
-    ["💬", "#2EC4B6", "Nouveau message", "« C'est dispo en taille M ? »"],
-    ["🛒", "#F2A93B", "Nouvelle commande", "via WhatsApp Business"],
+    ["💬", "#00A88F", "Nouveau message", "« C'est dispo en taille M ? »"],
+    ["🛒", "#FF6B2C", "Nouvelle commande", "via WhatsApp Business"],
     ["❤️", "#E86A92", "Votre Reel décolle", "partagé dans les statuts"],
-    ["➕", "#2EC4B6", "Nouvel abonné", "qui suit aussi vos concurrents"],
-    ["⭐", "#F2A93B", "Nouvel avis 5 étoiles", "« Service rapide, merci ! »"],
+    ["➕", "#6C4CF5", "Nouvel abonné", "qui suit aussi vos concurrents"],
+    ["⭐", "#E0A100", "Nouvel avis 5 étoiles", "« Service rapide, merci ! »"],
   ];
   const notifBox = $("#notifs");
   let ni = 0;
