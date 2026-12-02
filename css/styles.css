@@ -1426,3 +1426,31 @@ html.lenis,html.lenis body{height:auto}
 .c3-btn:hover{border-color:var(--ink)}
 @media (max-width:640px){.c3{--cw:150px;perspective:900px}.c3-cap{min-width:150px}}
 .c3-front img{filter:brightness(var(--b,1))}
+
+/* =========================================================
+   SERVICES (page Agence) — illustrations SVG animées
+   ========================================================= */
+.services{background:#fff;padding-top:40px}
+.svc{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,90px);align-items:center;padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}
+.svc:first-child{border-top:0}
+.svc-rev .svc-media{order:2}
+.svc-art{position:relative;border-radius:28px;overflow:hidden;background:radial-gradient(circle at 20% 80%,rgba(0,194,168,.10),transparent 55%),radial-gradient(circle at 80% 20%,rgba(108,76,245,.10),transparent 55%),linear-gradient(180deg,#FBFCFF,#F4F5FB);border:1px solid var(--line)}
+.svc-art::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(108,76,245,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(108,76,245,.05) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+.svc-art svg{position:relative;display:block;width:100%;height:auto}
+.svc-num{font-family:var(--ff-h);font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.svc-num b{color:var(--violet)}
+.svc h2{font-size:clamp(2rem,3.8vw,3.1rem);line-height:1.04}
+.svc h2 .accent{background:linear-gradient(90deg,#0FB5D4,#6C4CF5 60%,#9B4DF5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important}
+.svc-lead{margin-top:18px;font-size:1.1rem;color:var(--muted);max-width:480px}
+.svc-lead strong{color:var(--gold-d);font-weight:600}
+.svc-chips{list-style:none;padding:0;margin:24px 0 30px;display:flex;flex-wrap:wrap;gap:8px}
+.svc-chips li{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:.92rem;font-weight:500}
+.svc-chips li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.svc-index{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.svc-index a{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);font-weight:500;font-size:.95rem;transition:border-color .2s}
+.svc-index a:hover{border-color:var(--violet)}
+.svc-index b{font-family:var(--ff-h);color:var(--violet)}
+@media (max-width:900px){
+  .svc{grid-template-columns:1fr;gap:28px}
+  .svc-rev .svc-media{order:0}
+}

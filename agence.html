@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agence · MaxiMind</title>
-  <meta name="description" content="Production vidéo, social media, web, publicité et neuromarketing à Dakar. Tarifs clairs, devis en 48 h.">
+  <meta name="description" content="Stratégie & conseil en communication, création de contenus assistée par l'IA, gestion et animation des réseaux sociaux à Dakar. Devis en 48 h.">
   <meta name="theme-color" content="#6C4CF5">
   <meta property="og:title" content="Agence · MaxiMind">
   <meta property="og:description" content="Production vidéo, social media, web, publicité et neuromarketing à Dakar. Tarifs clairs, devis en 48 h.">
@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=598170de">
+  <link rel="stylesheet" href="css/styles.css?v=f7b59b04">
 </head>
 <body class="page-agence">
 
@@ -66,81 +66,176 @@
 <!-- EN-TÊTE DE PAGE -->
 <section class="page-hero">
   <div class="wrap">
-    <p class="kicker">Agence</p>
-    <h1 class="hero-title"><span class="line"><span class="w">Produire. Diffuser.</span></span><span class="line"><span class="w accent">Vendre.</span></span></h1>
-    <p class="lead">Vidéo, réseaux sociaux, sites et publicité, construits sur le neuromarketing et accélérés par l'IA.</p>
+    <p class="kicker">Agence · nos services</p>
+    <h1 class="hero-title"><span class="line"><span class="w">Plaire. Attirer.</span></span><span class="line"><span class="w accent">Convertir.</span></span></h1>
+    <p class="lead">Stratégie, contenus créés avec l'IA et animation de vos réseaux sociaux : chaque service a un seul objectif, faire vendre votre marque.</p>
+    <nav class="svc-index" aria-label="Accès rapide aux services">
+      <a href="#service-01"><b>01</b> Stratégie & conseil</a>
+      <a href="#service-02"><b>02</b> Création de contenus</a>
+      <a href="#service-03"><b>03</b> Réseaux sociaux</a>
+    </nav>
   </div>
 </section>
 
-<!-- BENTO -->
-<section class="section dark bento-section" id="pouvoirs">
+<!-- SERVICES -->
+<section class="section services" id="services" aria-label="Nos services">
   <div class="wrap">
-    <div class="bento">
-      <article class="tile t-video reveal" data-tilt>
-        <header><span class="t-ic">▶</span><div><h3>Production vidéo</h3><p>Spots, films, Reels.</p></div></header>
-        <div class="player">
-          <div class="pl-screen" data-3d="s" data-edge="#0b0b1c">
-            <span class="rec"><i></i>REC</span>
-            <span class="tc" id="tc">00:00:00</span>
-            <span class="pl-title">Votre marque<br><em>mérite la lumière.</em></span>
-            <span class="pl-sub" id="plSub"></span>
-            <button class="pl-play" id="plPlay" aria-label="Pause">❚❚</button>
-          </div>
-          <div class="pl-bar"><span></span></div>
-          <div class="pl-tracks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="wave-bars" id="waveBars" aria-hidden="true"></div>
-        </div>
-      </article>
-
-      <article class="tile t-neuro reveal" data-tilt>
-        <header><span class="t-ic t">◎</span><div><h3>Neuromarketing</h3><p>Ce qui déclenche l'achat.</p></div></header>
-        <div class="meters">
-          <div class="meter" data-base="92"><span>Attention<em>92 %</em></span><i style="--v:92%"></i></div>
-          <div class="meter" data-base="78"><span>Émotion<em>78 %</em></span><i style="--v:78%"></i></div>
-          <div class="meter" data-base="84"><span>Mémorisation<em>84 %</em></span><i style="--v:84%"></i></div>
-          <div class="meter" data-base="88"><span>Intention d'achat<em>88 %</em></span><i style="--v:88%"></i></div>
-        </div>
-      </article>
-
-      <article class="tile t-social reveal" data-tilt>
-        <header><span class="t-ic">♥</span><div><h3>Social media</h3><p>12 à 20 posts par mois.</p></div></header>
-        <div class="phone" data-3d="s" data-edge="#0b0b1c">
-          <span class="ph-island"></span>
-          <div class="ph-status"><span id="phTime">9:41</span><span class="ph-icons">5G <i></i></span></div>
-          <div class="ph-wall"></div>
-          <div class="notifs" id="notifs"></div>
-        </div>
-      </article>
-
-      <article class="tile t-shop reveal" data-tilt>
-        <header><span class="t-ic">◧</span><div><h3>Web et e-commerce</h3><p>Wave et Orange Money.</p></div></header>
-        <div class="checkout" id="checkout" data-3d="s">
-          <div class="co-bar"><i></i><i></i><i></i><span>maboutique.sn/panier</span></div>
-          <div class="co-row"><span>Tenue wax · taille M</span><b>19 900 FCFA</b></div>
-          <div class="co-pay"><span class="wave">Wave</span><span class="om">Orange Money</span></div>
-          <div class="co-btn"><span class="co-label">Payer maintenant</span><span class="co-ok">✓ Paiement reçu</span></div>
-          <svg class="fake-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 1.6L10 20z" fill="#14142B" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
-        </div>
-      </article>
-
-      <article class="tile t-ads reveal" data-tilt>
-        <header><span class="t-ic t">↗</span><div><h3>Publicité et mesure</h3><p>Meta, TikTok, Google.</p></div></header>
-        <div class="chart">
-          <svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="areaV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C4CF5" stop-opacity=".35"/><stop offset="1" stop-color="#6C4CF5" stop-opacity="0"/></linearGradient></defs>
-            <path class="ch-area" d="M0 120 L40 112 L80 116 L120 96 L160 100 L200 78 L240 82 L280 56 L320 50 L360 30 L400 18 V140 H0Z" fill="url(#areaV)"/>
-            <path class="ch-line" d="M0 120 L40 112 L80 116 L120 96 L160 100 L200 78 L240 82 L280 56 L320 50 L360 30 L400 18" fill="none" stroke="#6C4CF5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="ch-dot" aria-hidden="true"></span>
-          <div class="ch-kpi" data-3d="s"><small>Messages reçus</small><b>×<span data-count="3">0</span></b><em>exemple</em></div>
-        </div>
-      </article>
-
-      <article class="tile t-ai reveal" data-tilt>
-        <header><span class="t-ic t">✦</span><div><h3>Académie IA</h3><p>L'IA en une journée.</p></div></header>
-        <div class="prompt-box" data-3d="s" data-edge="#0b0b1c"><span class="pb-tag">prompt</span><p id="promptType"></p></div>
-      </article>
-    </div>
+    <article class="svc" id="service-01">
+      <div class="svc-media reveal"><div class="svc-art" data-3d="soft"><svg viewBox="0 0 800 700" role="img" aria-label="Le parcours stratégique : de l'audience au positionnement, au message et aux canaux, jusqu'à la cible Impact.">
+  <defs>
+    <radialGradient id="s1g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8B6CFF" stop-opacity=".45"/><stop offset="1" stop-color="#8B6CFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1o" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFB347"/><stop offset=".6" stop-color="#FF8A1F"/><stop offset="1" stop-color="#FF8A1F" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1t" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7DE3F4" stop-opacity=".35"/><stop offset="1" stop-color="#7DE3F4" stop-opacity="0"/></radialGradient>
+    <marker id="s1a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#FF8A1F"/></marker>
+  </defs>
+  <circle cx="230" cy="420" r="230" fill="url(#s1t)"/>
+  <g stroke="#7DE3F4" stroke-opacity=".22" stroke-width="1.2">
+    <line x1="560" y1="330" x2="0" y2="700"/><line x1="560" y1="330" x2="250" y2="700"/><line x1="560" y1="330" x2="480" y2="700"/><line x1="560" y1="330" x2="700" y2="700"/><line x1="560" y1="330" x2="800" y2="610"/>
+    <line x1="0" y1="600" x2="800" y2="600"/><line x1="0" y1="655" x2="800" y2="655"/>
+  </g>
+  <g transform="translate(560 330)">
+    <circle r="210" fill="url(#s1g)"/>
+    <g><line x1="0" y1="-186" x2="0" y2="-214" stroke="#7DE3F4" stroke-width="3" stroke-linecap="round" transform="rotate(0)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(10)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(20)"/><line x1="0" y1="-186" x2="0" y2="-214" stroke="#7DE3F4" stroke-width="3" stroke-linecap="round" transform="rotate(30)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(40)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(50)"/><line x1="0" y1="-186" x2="0" y2="-214" stroke="#7DE3F4" stroke-width="3" stroke-linecap="round" transform="rotate(60)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(70)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(80)"/><line x1="0" y1="-186" x2="0" y2="-214" stroke="#7DE3F4" stroke-width="3" stroke-linecap="round" transform="rotate(90)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(100)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(110)"/><line x1="0" y1="-186" x2="0" y2="-214" stroke="#7DE3F4" stroke-width="3" stroke-linecap="round" transform="rotate(120)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(130)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(140)"/><line x1="0" y1="-186" x2="0" y2="-214" stroke="#7DE3F4" stroke-width="3" stroke-linecap="round" transform="rotate(150)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(160)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(170)"/><line x1="0" y1="-186" x2="0" y2="-214" stroke="#7DE3F4" stroke-width="3" stroke-linecap="round" transform="rotate(180)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(190)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(200)"/><line x1="0" y1="-186" x2="0" y2="-214" stroke="#7DE3F4" stroke-width="3" stroke-linecap="round" transform="rotate(210)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(220)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(230)"/><line x1="0" y1="-186" x2="0" y2="-214" stroke="#7DE3F4" stroke-width="3" stroke-linecap="round" transform="rotate(240)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(250)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(260)"/><line x1="0" y1="-186" x2="0" y2="-214" stroke="#7DE3F4" stroke-width="3" stroke-linecap="round" transform="rotate(270)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(280)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(290)"/><line x1="0" y1="-186" x2="0" y2="-214" stroke="#7DE3F4" stroke-width="3" stroke-linecap="round" transform="rotate(300)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(310)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(320)"/><line x1="0" y1="-186" x2="0" y2="-214" stroke="#7DE3F4" stroke-width="3" stroke-linecap="round" transform="rotate(330)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(340)"/><line x1="0" y1="-190" x2="0" y2="-204" stroke="#7DE3F4" stroke-width="2" stroke-linecap="round" transform="rotate(350)"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="60s" repeatCount="indefinite"/></g>
+    <circle r="170" fill="none" stroke="#7DE3F4" stroke-width="2"/>
+    <circle r="130" fill="#8B6CFF" fill-opacity=".08" stroke="#A88BFF" stroke-width="2.5"/>
+    <circle r="95" fill="none" stroke="#7DE3F4" stroke-width="2.5"/>
+    <circle r="55" fill="none" stroke="#8B6CFF" stroke-width="3" opacity=".7"><animate attributeName="r" values="55;170" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="3s" repeatCount="indefinite"/></circle>
+    <circle r="55" fill="none" stroke="#7B4DFF" stroke-width="6"/>
+    <circle r="42" fill="url(#s1o)"><animate attributeName="r" values="38;46;38" dur="2s" repeatCount="indefinite"/></circle>
+    <circle r="22" fill="#FF9A2F"/>
+  </g>
+  <path d="M90 560 C 170 545, 250 520, 232 470 S 150 365, 190 322 S 285 250, 332 250" fill="none" stroke="#FF8A1F" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 15"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur="1s" repeatCount="indefinite"/></path>
+  <path d="M332 250 C 420 248, 470 330, 532 330" fill="none" stroke="#FF7A1A" stroke-width="7" stroke-linecap="round" marker-end="url(#s1a)"/>
+  <g><circle cx="90" cy="560" r="22" fill="#00E0FF" opacity=".25"><animate attributeName="r" values="16;30;16" dur="2.4s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0;.45" dur="2.4s" begin="0s" repeatCount="indefinite"/></circle><circle cx="90" cy="560" r="14" fill="#0B1B2E" stroke="#00E0FF" stroke-width="4"/><circle cx="90" cy="560" r="5" fill="#B5FFF2"/></g><g><circle cx="232" cy="470" r="22" fill="#00E0FF" opacity=".25"><animate attributeName="r" values="16;30;16" dur="2.4s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0;.45" dur="2.4s" begin="0.6s" repeatCount="indefinite"/></circle><circle cx="232" cy="470" r="14" fill="#0B1B2E" stroke="#00E0FF" stroke-width="4"/><circle cx="232" cy="470" r="5" fill="#B5FFF2"/></g><g><circle cx="190" cy="322" r="22" fill="#00E0FF" opacity=".25"><animate attributeName="r" values="16;30;16" dur="2.4s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0;.45" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle><circle cx="190" cy="322" r="14" fill="#0B1B2E" stroke="#00E0FF" stroke-width="4"/><circle cx="190" cy="322" r="5" fill="#B5FFF2"/></g><g><circle cx="332" cy="250" r="22" fill="#00E0FF" opacity=".25"><animate attributeName="r" values="16;30;16" dur="2.4s" begin="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0;.45" dur="2.4s" begin="1.8s" repeatCount="indefinite"/></circle><circle cx="332" cy="250" r="14" fill="#0B1B2E" stroke="#00E0FF" stroke-width="4"/><circle cx="332" cy="250" r="5" fill="#B5FFF2"/></g>
+  <circle r="8" fill="#FF8A1F"><animateMotion dur="4s" repeatCount="indefinite" path="M90 560 C 170 545, 250 520, 232 470 S 150 365, 190 322 S 285 250, 332 250 C 420 248, 470 330, 532 330"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="4s" repeatCount="indefinite"/></circle>
+  <g class="pill"><rect x="108" y="588" width="160" height="44" rx="14" fill="#fff" stroke="#7DE3F4" stroke-width="2"/><circle cx="130" cy="610" r="6" fill="#FF8A1F"/><text x="146" y="617" font-family="Space Grotesk, Inter, sans-serif" font-size="20" font-weight="600" fill="#0E1A3A">Audience</text></g>
+  <g class="pill"><rect x="262" y="448" width="222" height="44" rx="14" fill="#fff" stroke="#7DE3F4" stroke-width="2"/><circle cx="284" cy="470" r="6" fill="#FF8A1F"/><text x="300" y="477" font-family="Space Grotesk, Inter, sans-serif" font-size="20" font-weight="600" fill="#0E1A3A">Positionnement</text></g>
+  <g class="pill"><rect x="18" y="236" width="150" height="44" rx="14" fill="#fff" stroke="#A88BFF" stroke-width="2"/><circle cx="40" cy="258" r="6" fill="#FF8A1F"/><text x="56" y="265" font-family="Space Grotesk, Inter, sans-serif" font-size="20" font-weight="600" fill="#0E1A3A">Message</text></g>
+  <g class="pill"><rect x="268" y="166" width="128" height="44" rx="14" fill="#fff" stroke="#A88BFF" stroke-width="2"/><circle cx="290" cy="188" r="6" fill="#FF8A1F"/><text x="306" y="195" font-family="Space Grotesk, Inter, sans-serif" font-size="20" font-weight="600" fill="#0E1A3A">Canaux</text></g>
+  <g><rect x="592" y="560" width="190" height="96" rx="18" fill="#fff" stroke="#FFB15C" stroke-width="2.5"/>
+    <text x="614" y="595" font-family="Space Grotesk, Inter, sans-serif" font-size="15" letter-spacing="3" fill="#5C5C76">OBJECTIF</text>
+    <text x="614" y="636" font-family="Space Grotesk, Inter, sans-serif" font-size="34" font-weight="700" fill="#FF8A1F">Impact</text></g>
+</svg></div></div>
+      <div class="svc-copy reveal">
+        <p class="svc-num">Service <b>01</b></p>
+        <h2>Stratégie & Conseil<br><span class="accent">en Communication</span></h2>
+        <p class="svc-lead">Avant de parler fort, il faut savoir <strong>où viser</strong>. Nous traçons la route de vos messages, de l'audience jusqu'à l'impact.</p>
+        <ul class="svc-chips"><li>Audit & diagnostic</li><li>Positionnement de marque</li><li>Plan de communication</li></ul>
+        <a href="contact.html?offre=Strat%C3%A9gie%20%26%20conseil" class="btn btn-gold" data-offer="Stratégie & conseil">Demander un devis <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="svc svc-rev" id="service-02">
+      <div class="svc-media reveal"><div class="svc-art" data-3d="soft"><svg viewBox="0 0 800 700" role="img" aria-label="Une idée traverse le prisme de l'IA et ressort en texte, en visuel et en vidéo.">
+  <defs>
+    <radialGradient id="s2v" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8B6CFF" stop-opacity=".4"/><stop offset="1" stop-color="#8B6CFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2t" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7DE3F4" stop-opacity=".35"/><stop offset="1" stop-color="#7DE3F4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2b" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFB347" stop-opacity=".9"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient>
+    <linearGradient id="s2p" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00E0FF"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+  </defs>
+  <circle cx="140" cy="460" r="220" fill="url(#s2t)"/>
+  <circle cx="350" cy="330" r="230" fill="url(#s2v)"/>
+  <g transform="translate(122 226)">
+    <circle r="78" fill="url(#s2b)"><animate attributeName="r" values="66;84;66" dur="2.6s" repeatCount="indefinite"/></circle>
+    <path d="M0 -44 a40 40 0 0 1 24 72 v12 h-48 v-12 a40 40 0 0 1 24 -72z" fill="#FF9A2F"/>
+    <rect x="-20" y="46" width="40" height="7" rx="3.5" fill="#FF8A1F"/>
+    <path d="M-10 0 l10 -14 l10 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+  </g>
+  <text x="122" y="330" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#FF8A1F">1 IDÉE</text>
+  <line x1="0" y1="408" x2="268" y2="372" stroke="#FFB347" stroke-width="16" stroke-opacity=".22" stroke-linecap="round"/>
+  <line x1="0" y1="408" x2="268" y2="372" stroke="#FF8A1F" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#FF8A1F">
+    <circle r="5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M0 408 L268 372"/></circle>
+    <circle r="4"><animateMotion dur="1.6s" begin="-.5s" repeatCount="indefinite" path="M0 420 L268 376"/></circle>
+    <circle r="3"><animateMotion dur="1.6s" begin="-1.1s" repeatCount="indefinite" path="M0 396 L268 368"/></circle>
+  </g>
+  <g fill-opacity=".22">
+    <polygon points="402,300 560,96 560,176 412,318" fill="#00E0FF"/>
+    <polygon points="414,336 560,322 560,380 418,352" fill="#8B5CF6"/>
+    <polygon points="424,372 560,536 560,600 430,390" fill="#FF8A1F"/>
+  </g>
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 10">
+    <line x1="404" y1="310" x2="560" y2="136" stroke="#00D4F0"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur=".9s" repeatCount="indefinite"/></line>
+    <line x1="416" y1="344" x2="560" y2="351" stroke="#8B5CF6"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur=".9s" repeatCount="indefinite"/></line>
+    <line x1="427" y1="381" x2="560" y2="568" stroke="#FF8A1F"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur=".9s" repeatCount="indefinite"/></line>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="5s" repeatCount="indefinite"/>
+    <polygon points="340,140 200,520 480,520" fill="#fff" fill-opacity=".85" stroke="url(#s2p)" stroke-width="5" stroke-linejoin="round"/>
+    <line x1="340" y1="146" x2="362" y2="514" stroke="#7DE3F4" stroke-width="1.5" opacity=".7"/>
+    <line x1="332" y1="170" x2="262" y2="450" stroke="#B5FFF2" stroke-width="10" opacity=".5" stroke-linecap="round"/>
+    <text x="340" y="460" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="62" font-weight="700" fill="url(#s2p)">IA</text>
+  </g>
+  <g>
+    <rect x="560" y="60" width="214" height="150" rx="22" fill="#fff" stroke="#00D4F0" stroke-width="3"/>
+    <text x="598" y="160" font-family="Georgia, serif" font-size="72" font-weight="700" fill="#00C2E0">T</text>
+    <rect x="660" y="110" width="90" height="8" rx="4" fill="#B9BFD8"><animate attributeName="width" values="20;90;90" dur="3s" repeatCount="indefinite"/></rect>
+    <rect x="660" y="132" width="70" height="8" rx="4" fill="#CDD2E6"><animate attributeName="width" values="0;0;70;70" dur="3s" repeatCount="indefinite"/></rect>
+    <rect x="590" y="176" width="160" height="8" rx="4" fill="#DDE1EF"/>
+    <text x="667" y="248" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="20" font-weight="700" letter-spacing="5" fill="#00A8C8">TEXTE</text>
+  </g>
+  <g>
+    <rect x="560" y="276" width="214" height="150" rx="22" fill="#fff" stroke="#A88BFF" stroke-width="3"/>
+    <rect x="590" y="304" width="154" height="94" rx="12" fill="none" stroke="#A88BFF" stroke-width="5"/>
+    <polygon points="600,390 640,340 672,376 694,356 734,390" fill="#B48CFF"/>
+    <circle cx="718" cy="326" r="10" fill="#FFB347"><animate attributeName="cy" values="332;322;332" dur="3s" repeatCount="indefinite"/></circle>
+    <text x="667" y="464" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="20" font-weight="700" letter-spacing="5" fill="#A88BFF">VISUEL</text>
+  </g>
+  <g>
+    <rect x="560" y="492" width="214" height="150" rx="22" fill="#fff" stroke="#FFB15C" stroke-width="3"/>
+    <rect x="590" y="516" width="154" height="86" rx="12" fill="none" stroke="#FF8A1F" stroke-width="5"/>
+    <polygon points="656,540 656,578 688,559" fill="#FF8A1F"/>
+    <rect x="596" y="616" width="142" height="6" rx="3" fill="#F3E3D2"/>
+    <rect x="596" y="616" width="0" height="6" rx="3" fill="#FF8A1F"><animate attributeName="width" values="0;142" dur="4s" repeatCount="indefinite"/></rect>
+    <text x="667" y="682" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="20" font-weight="700" letter-spacing="5" fill="#FF8A1F">VIDÉO</text>
+  </g>
+</svg></div></div>
+      <div class="svc-copy reveal">
+        <p class="svc-num">Service <b>02</b></p>
+        <h2>Création de contenus<br><span class="accent">assistée par l'IA</span></h2>
+        <p class="svc-lead">Une idée entre. <strong>Mille formats</strong> en sortent : textes, visuels et vidéos qui portent la voix de votre marque.</p>
+        <ul class="svc-chips"><li>Copywriting</li><li>Visuels & design</li><li>Vidéo & motion</li></ul>
+        <a href="contact.html?offre=Cr%C3%A9ation%20de%20contenus" class="btn btn-gold" data-offer="Création de contenus">Demander un devis <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="svc" id="service-03">
+      <div class="svc-media reveal"><div class="svc-art" data-3d="soft"><svg viewBox="0 0 800 700" role="img" aria-label="Votre marque au centre, votre communauté en orbite : abonnés, messages, partages, réactions et reels.">
+  <defs>
+    <radialGradient id="s3c" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7DE3F4" stop-opacity=".55"/><stop offset="1" stop-color="#7DE3F4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s3v" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#C4B5FD" stop-opacity=".45"/><stop offset="1" stop-color="#C4B5FD" stop-opacity="0"/></radialGradient>
+    <linearGradient id="s3h" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00E0FF"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+  </defs>
+  <circle cx="160" cy="260" r="200" fill="url(#s3v)"/>
+  <circle cx="400" cy="330" r="290" fill="url(#s3c)"/>
+  <g fill="none" stroke-width="2">
+    <path d="M70 330 a330 125 0 1 0 660 0 a330 125 0 1 0 -660 0" stroke="#7DE3F4" stroke-opacity=".7"/>
+    <path d="M240 330 a160 270 0 1 0 320 0 a160 270 0 1 0 -320 0" stroke="#7DE3F4" stroke-opacity=".55"/>
+    <ellipse cx="400" cy="330" rx="300" ry="150" transform="rotate(-24 400 330)" stroke="#A88BFF" stroke-opacity=".55"/>
+    <ellipse cx="400" cy="330" rx="250" ry="120" transform="rotate(32 400 330)" stroke="#A88BFF" stroke-opacity=".4"/>
+  </g>
+  <circle cx="400" cy="330" r="96" fill="#8B5CF6" opacity=".25"><animate attributeName="r" values="90;120;90" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".35;0;.35" dur="3s" repeatCount="indefinite"/></circle>
+  <circle cx="400" cy="330" r="86" fill="#0E1A3A" stroke="url(#s3h)" stroke-width="7"/>
+  <text x="400" y="368" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="112" font-weight="700" fill="url(#s3h)">#</text>
+  <g><animateMotion dur="26s" begin="0s" repeatCount="indefinite" path="M70 330 a330 125 0 1 0 660 0 a330 125 0 1 0 -660 0"/><circle r="40" fill="#fff" stroke="#7DE3F4" stroke-width="3"/><circle cx="-7" cy="-8" r="8" fill="#00D4F0"/><path d="M-22 14 a15 13 0 0 1 30 0z" fill="#00D4F0"/><circle cx="11" cy="-4" r="6" fill="#7DE3F4"/><path d="M2 14 a11 10 0 0 1 20 0z" fill="#7DE3F4"/><rect x="18" y="-62" width="78" height="32" rx="16" fill="#FFA62B"/><text x="57.0" y="-40" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="18" font-weight="700" fill="#0E1A3A">+340</text></g>
+  <g><animateMotion dur="26s" begin="-6.5s" repeatCount="indefinite" path="M70 330 a330 125 0 1 0 660 0 a330 125 0 1 0 -660 0"/><circle r="40" fill="#fff" stroke="#A88BFF" stroke-width="3"/><rect x="-17" y="-17" width="34" height="34" rx="10" fill="none" stroke="#F04E8A" stroke-width="4"/><circle r="8" fill="none" stroke="#F04E8A" stroke-width="4"/><circle cx="10" cy="-10" r="2.5" fill="#F04E8A"/></g>
+  <g><animateMotion dur="26s" begin="-13s" repeatCount="indefinite" path="M70 330 a330 125 0 1 0 660 0 a330 125 0 1 0 -660 0"/><circle r="40" fill="#fff" stroke="#7DE3F4" stroke-width="3"/><rect x="-22" y="-16" width="44" height="28" rx="9" fill="none" stroke="#00C2E0" stroke-width="4"/><path d="M-12 12 l-4 10 l12 -10" fill="#00C2E0"/><circle cx="-9" cy="-2" r="2.6" fill="#8B5CF6"/><circle cx="0" cy="-2" r="2.6" fill="#8B5CF6"/><circle cx="9" cy="-2" r="2.6" fill="#8B5CF6"/><rect x="18" y="-62" width="65" height="32" rx="16" fill="#FFA62B"/><text x="50.5" y="-40" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="18" font-weight="700" fill="#0E1A3A">128</text></g>
+  <g><animateMotion dur="26s" begin="-19.5s" repeatCount="indefinite" path="M70 330 a330 125 0 1 0 660 0 a330 125 0 1 0 -660 0"/><circle r="40" fill="#fff" stroke="#7DE3F4" stroke-width="3"/><path d="M0 16 C -26 -2, -16 -24, 0 -10 C 16 -24, 26 -2, 0 16z" fill="#F0508A"/><rect x="18" y="-62" width="91" height="32" rx="16" fill="#FFA62B"/><text x="63.5" y="-40" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="18" font-weight="700" fill="#0E1A3A">+2,4k</text></g>
+  <g><animateMotion dur="20s" begin="-2s" repeatCount="indefinite" path="M240 330 a160 270 0 1 0 320 0 a160 270 0 1 0 -320 0"/><circle r="40" fill="#fff" stroke="#A88BFF" stroke-width="3"/><line x1="-12" y1="0" x2="12" y2="-12" stroke="#A06CFF" stroke-width="4"/><line x1="-12" y1="0" x2="12" y2="12" stroke="#A06CFF" stroke-width="4"/><circle cx="-12" cy="0" r="7" fill="#A06CFF"/><circle cx="12" cy="-12" r="6" fill="#A06CFF"/><circle cx="12" cy="12" r="6" fill="#A06CFF"/></g>
+  <g><animateMotion dur="20s" begin="-8.7s" repeatCount="indefinite" path="M240 330 a160 270 0 1 0 320 0 a160 270 0 1 0 -320 0"/><circle r="40" fill="#fff" stroke="#7DE3F4" stroke-width="3"/><path d="M-14 8 v-8 a14 14 0 0 1 28 0 v8 l4 5 h-36z" fill="none" stroke="#FFA83A" stroke-width="4" stroke-linejoin="round"/><circle cy="18" r="3.5" fill="#FFA83A"/><rect x="18" y="-62" width="39" height="32" rx="16" fill="#FFA62B"/><text x="37.5" y="-40" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="18" font-weight="700" fill="#0E1A3A">3</text></g>
+  <g><animateMotion dur="20s" begin="-15.4s" repeatCount="indefinite" path="M240 330 a160 270 0 1 0 320 0 a160 270 0 1 0 -320 0"/><circle r="40" fill="#fff" stroke="#A88BFF" stroke-width="3"/><rect x="-20" y="-15" width="40" height="30" rx="7" fill="none" stroke="#FF8A1F" stroke-width="4"/><polygon points="-5,-7 -5,7 8,0" fill="#FF8A1F"/><rect x="18" y="-62" width="78" height="32" rx="16" fill="#FFA62B"/><text x="57.0" y="-40" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="18" font-weight="700" fill="#0E1A3A">Reel</text></g>
+  <g>
+    <rect x="22" y="572" width="262" height="104" rx="18" fill="#fff" fill-opacity=".92" stroke="#7DE3F4" stroke-width="2"/>
+    <text x="40" y="602" font-family="Space Grotesk, Inter, sans-serif" font-size="15" font-weight="600" letter-spacing="3" fill="#0E1A3A">CETTE SEMAINE</text>
+    <text x="52" y="628" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="15" fill="#8A8AA3">L</text><circle cx="52" cy="654" r="10" fill="#00E0FF" stroke="#00E0FF" stroke-width="2" fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0" keyTimes="0;0.00;0.06;.95;1" dur="7s" repeatCount="indefinite"/></circle><text x="86" y="628" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="15" fill="#8A8AA3">M</text><circle cx="86" cy="654" r="10" fill="#8B5CF6" stroke="#8B5CF6" stroke-width="2" fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0" keyTimes="0;0.12;0.19;.95;1" dur="7s" repeatCount="indefinite"/></circle><text x="120" y="628" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="15" fill="#8A8AA3">M</text><circle cx="120" cy="654" r="10" fill="#00E0FF" stroke="#00E0FF" stroke-width="2" fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0" keyTimes="0;0.25;0.31;.95;1" dur="7s" repeatCount="indefinite"/></circle><text x="154" y="628" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="15" fill="#8A8AA3">J</text><circle cx="154" cy="654" r="10" fill="#8B5CF6" stroke="#8B5CF6" stroke-width="2" fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0" keyTimes="0;0.38;0.44;.95;1" dur="7s" repeatCount="indefinite"/></circle><text x="188" y="628" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="15" fill="#8A8AA3">V</text><circle cx="188" cy="654" r="10" fill="#00E0FF" stroke="#00E0FF" stroke-width="2" fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0" keyTimes="0;0.50;0.56;.95;1" dur="7s" repeatCount="indefinite"/></circle><text x="222" y="628" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="15" fill="#8A8AA3">S</text><circle cx="222" cy="654" r="10" fill="#8B5CF6" stroke="#8B5CF6" stroke-width="2" fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0" keyTimes="0;0.62;0.69;.95;1" dur="7s" repeatCount="indefinite"/></circle><text x="256" y="628" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="15" fill="#8A8AA3">D</text><circle cx="256" cy="654" r="10" fill="#00E0FF" stroke="#00E0FF" stroke-width="2" fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0" keyTimes="0;0.75;0.81;.95;1" dur="7s" repeatCount="indefinite"/></circle>
+  </g>
+</svg></div></div>
+      <div class="svc-copy reveal">
+        <p class="svc-num">Service <b>03</b></p>
+        <h2>Gestion & Animation<br><span class="accent">des Réseaux Sociaux</span></h2>
+        <p class="svc-lead">Votre marque au centre, <strong>votre communauté en orbite</strong>. Publier, animer, répondre, faire grandir, chaque jour.</p>
+        <ul class="svc-chips"><li>Calendrier éditorial</li><li>Community management</li><li>Tendances & reels</li></ul>
+        <a href="contact.html?offre=Gestion%20des%20r%C3%A9seaux%20sociaux" class="btn btn-gold" data-offer="Gestion des réseaux sociaux">Demander un devis <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -376,6 +471,6 @@
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/main.js?v=72b7407f" defer></script>
+<script src="js/main.js?v=0f0bc32b" defer></script>
 </body>
 </html>

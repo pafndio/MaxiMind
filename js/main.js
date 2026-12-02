@@ -1371,5 +1371,8 @@
     addEventListener("load", () => ST.refresh());
   }
 
+  /* Illustrations des services : figées si le mouvement est réduit */
+  if (reduced) $$(".svc-art svg").forEach((s) => s.pauseAnimations && s.pauseAnimations());
+
   onScroll();
 })();
