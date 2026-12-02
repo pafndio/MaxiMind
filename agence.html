@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=f7b59b04">
+  <link rel="stylesheet" href="css/styles.css?v=4fe4a300">
 </head>
 <body class="page-agence">
 
@@ -240,45 +240,52 @@
 </section>
 
 <!-- EYE-TRACKING -->
-<section class="section heat-section" id="regard">
-  <div class="wrap heat-grid">
-    <div class="heat-copy reveal">
-      <p class="kicker t">Eye-tracking</p>
-      <h2>Où regardent <span class="accent">vos clients</span> ?</h2>
-      <p class="lead">Il décide en 3 secondes. On guide son regard.</p>
-      <div class="heat-toggle" role="group" aria-label="Mode d'affichage">
-        <button type="button" class="on" data-h="heat">Chaleur</button>
-        <button type="button" data-h="path">Parcours</button>
-        <button type="button" data-h="off">Visuel</button>
+<section class="section services demo" id="regard" aria-label="Démonstration eye-tracking">
+  <div class="wrap">
+    <article class="svc">
+      <div class="svc-media reveal">
+        <div class="svc-art heat-art" data-3d="soft">
+          <div class="heat-stage" id="heatStage">
+            <div class="ad-mock" role="img" aria-label="Exemple de publicité : Votre tenue de Korité, livrée en 24 h, 19 900 FCFA au lieu de 25 000, bouton Commander sur WhatsApp">
+              <div class="ad-top"><span class="ad-av"></span><span><b>awa.couture</b><small>Sponsorisé</small></span></div>
+              <p class="ad-hook">Votre tenue de Korité,<br><em>livrée en 24 h.</em></p>
+              <div class="ad-prod"><span class="ad-badge">Plus que 12 pièces</span></div>
+              <div class="ad-foot"><p class="ad-price"><s>25 000</s>19 900 FCFA</p><span class="ad-cta">Commander sur WhatsApp</span></div>
+            </div>
+            <canvas id="heatCanvas" aria-hidden="true"></canvas>
+            <svg class="gaze" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M30 26 L50 60 L24 110 L72 110" fill="none" stroke="#6C4CF5" stroke-width=".7" stroke-dasharray="2 1.5"/>
+            </svg>
+            <span class="gz g1">1</span><span class="gz g2">2</span><span class="gz g3">3</span><span class="gz g4">4</span>
+            <div class="scan" aria-hidden="true"></div>
+            <span class="gaze-dot" id="gazeDot" aria-hidden="true"></span>
+          </div>
+        </div>
       </div>
-      <ol class="gaze-list">
-        <li><b>1</b>Accroche</li>
-        <li><b>2</b>Bénéfice</li>
-        <li><b>3</b>Prix</li>
-        <li><b>4</b>Action</li>
-      </ol>
-      <p class="fineprint">Simulation pédagogique.</p>
-    </div>
-    <div class="heat-stage reveal" id="heatStage" data-3d="soft" data-edge="#C98A1E">
-      <img src="assets/img/v3-community.webp" alt="Visuel MaxiMind : Vous vendez. On gère vos réseaux." width="900" height="1125" loading="lazy">
-      <canvas id="heatCanvas" aria-hidden="true"></canvas>
-      <svg class="gaze" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M30 33 L42 64 L22 93 L78 94" fill="none" stroke="#6C4CF5" stroke-width=".7" stroke-dasharray="2 1.5"/>
-      </svg>
-      <span class="gz g1">1</span><span class="gz g2">2</span><span class="gz g3">3</span><span class="gz g4">4</span>
-      <div class="scan" aria-hidden="true"></div>
-      <span class="gaze-dot" id="gazeDot" aria-hidden="true"></span>
-    </div>
+      <div class="svc-copy reveal">
+        <p class="svc-num">Démo <b>01</b> · Neuromarketing</p>
+        <h2>Où regardent<br><span class="accent">vos clients ?</span></h2>
+        <p class="svc-lead">Votre client décide en <strong>3 secondes</strong>. Nous construisons chaque visuel pour guider son regard jusqu'au bouton.</p>
+        <div class="heat-toggle" role="group" aria-label="Mode d'affichage">
+          <button type="button" class="on" data-h="heat">Carte de chaleur</button>
+          <button type="button" data-h="path">Parcours du regard</button>
+          <button type="button" data-h="off">Visuel seul</button>
+        </div>
+        <ul class="svc-chips gaze-chips"><li><b>1</b>Accroche</li><li><b>2</b>Bénéfice</li><li><b>3</b>Prix</li><li><b>4</b>Action</li></ul>
+        <a href="contact.html?offre=Audit%20digital" class="btn btn-gold" data-offer="Audit digital">Tester mon visuel <span aria-hidden="true">→</span></a>
+        <p class="fineprint">Simulation pédagogique, publicité d'exemple.</p>
+      </div>
+    </article>
   </div>
 </section>
 
 <!-- STUDIO IA -->
-<section class="section studio-section" id="studio">
+<section class="section studio-section demo" id="studio">
   <div class="wrap">
-    <div class="section-head reveal">
-      <p class="kicker t">Studio IA · en direct</p>
-      <h2>Votre campagne, <span class="accent">en 3 clics.</span></h2>
-      <p class="lead">Choisissez. L'affiche et la légende se créent sous vos yeux.</p>
+    <div class="svc-head reveal">
+      <p class="svc-num">Démo <b>02</b> · Studio IA en direct</p>
+      <h2>Votre campagne<br><span class="accent">en 3 clics.</span></h2>
+      <p class="svc-lead">Choisissez un secteur, un objectif et un ton : <strong>l'affiche et la légende</strong> se créent sous vos yeux.</p>
     </div>
 
     <div class="studio reveal">
@@ -471,6 +478,6 @@
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/main.js?v=0f0bc32b" defer></script>
+<script src="js/main.js?v=c30978fb" defer></script>
 </body>
 </html>

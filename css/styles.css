@@ -1454,3 +1454,47 @@ html.lenis,html.lenis body{height:auto}
   .svc{grid-template-columns:1fr;gap:28px}
   .svc-rev .svc-media{order:0}
 }
+
+/* =========================================================
+   DÉMOS (eye-tracking, Studio IA) alignées sur les services
+   ========================================================= */
+#regard.demo,#studio.demo{background:#fff!important}
+.demo{padding-top:0}
+.demo > .wrap{border-top:1px solid var(--line)}
+.demo .svc{border-top:0}
+.svc-head{padding-top:clamp(40px,6vw,80px);margin-bottom:clamp(30px,4vw,48px);max-width:720px}
+.svc-head h2{font-size:clamp(2rem,3.8vw,3.1rem);line-height:1.04}
+.svc-head h2 .accent{background:linear-gradient(90deg,#0FB5D4,#6C4CF5 60%,#9B4DF5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important}
+.svc-head .svc-lead strong{color:var(--gold-d);font-weight:600}
+.demo .fineprint{margin-top:16px;color:var(--muted)}
+
+/* Eye-tracking : publicité d'exemple dans le cadre quadrillé */
+.heat-art{padding:clamp(28px,5vw,56px) clamp(40px,9vw,110px)}
+.heat-art .heat-stage{max-width:none;border:0;border-radius:22px;box-shadow:0 30px 60px -30px rgba(46,26,140,.45),0 0 0 1px var(--line)}
+.ad-mock{position:relative;aspect-ratio:4/5;background:#fff;display:flex;flex-direction:column;padding:4% 6% 5%}
+.ad-top{display:flex;align-items:center;gap:8px;font-size:.78rem;line-height:1.15;height:6%}
+.ad-top small{display:block;color:var(--muted);font-size:.68rem}
+.ad-av{width:26px;height:26px;border-radius:50%;background:conic-gradient(from 200deg,#FFC93C,#FF6B2C,#E1306C,#8A3AB9,#FFC93C)}
+.ad-hook{margin-top:6%;font-family:var(--ff-h);font-weight:700;font-size:clamp(1.2rem,2.2vw,1.75rem);line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
+.ad-hook em{font-style:normal;background:linear-gradient(90deg,#0FB5D4,#6C4CF5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ad-prod{position:relative;flex:1;margin:5% 0;border-radius:16px;overflow:hidden;background-color:#0FB5D4;background-image:radial-gradient(circle,#FFB347 0 18%,transparent 19%),radial-gradient(circle,#6C4CF5 0 11%,transparent 12%),radial-gradient(circle,#fff 0 4%,transparent 5%);background-size:46px 46px,46px 46px,23px 23px;background-position:0 0,23px 23px,0 11px;animation:wax 18s linear infinite}
+@keyframes wax{to{background-position:46px 46px,69px 69px,23px 34px}}
+.ad-prod::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(14,26,58,.35))}
+.ad-badge{position:absolute;left:10px;top:10px;z-index:1;background:#fff;color:var(--ink);font-size:.7rem;font-weight:700;padding:5px 9px;border-radius:8px}
+.ad-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ad-price{font-family:var(--ff-h);font-weight:700;font-size:clamp(.95rem,1.6vw,1.2rem);line-height:1.1;color:var(--ink)}
+.ad-price s{display:block;font-size:.7em;font-weight:500;color:var(--muted)}
+.ad-cta{background:var(--gold);color:#fff;font-family:var(--ff-h);font-weight:700;font-size:clamp(.62rem,1.05vw,.8rem);padding:9px 12px;border-radius:999px;white-space:nowrap}
+.heat-art .g1{left:30%;top:21%}.heat-art .g2{left:50%;top:48%}.heat-art .g3{left:24%;top:82%}.heat-art .g4{left:72%;top:82%}
+.demo .heat-toggle{margin:24px 0 0;background:var(--soft);border:0}
+.gaze-chips{margin-top:16px}
+.gaze-chips li::before{display:none}
+.gaze-chips li b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:.72rem}
+
+/* Studio IA : cadres comme les services */
+.demo .studio-panel,.demo .studio-out{border-radius:28px!important;background:radial-gradient(circle at 20% 80%,rgba(0,194,168,.08),transparent 55%),radial-gradient(circle at 80% 20%,rgba(108,76,245,.08),transparent 55%),linear-gradient(180deg,#FBFCFF,#F4F5FB)!important;border:1px solid var(--line)!important}
+.demo .chip-opt{background:#fff;border-radius:12px}
+.demo .studio-section::before,.studio-section.demo::before{display:none}
+.studio-section.demo{padding-bottom:clamp(60px,8vw,100px)}
+.demo .chip-opt.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.heat-art .g3{top:88%}.heat-art .g4{top:88%}

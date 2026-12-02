@@ -711,8 +711,8 @@
   const stage = $("#heatStage");
   const hc = $("#heatCanvas");
   const HOT = [ // x, y (en % de l'image), rayon (% largeur), intensité
-    [30, 28, 26, 1], [52, 30, 20, 0.7], [40, 52, 20, 0.75], [30, 58, 14, 0.5],
-    [22, 75, 18, 0.85], [78, 75, 15, 0.95], [14, 6, 8, 0.35], [55, 92, 10, 0.25],
+    [32, 20, 26, 1], [58, 24, 18, 0.7], [50, 48, 22, 0.75], [30, 40, 12, 0.45],
+    [24, 88, 17, 0.85], [72, 88, 16, 0.95], [12, 5, 8, 0.35], [50, 95, 8, 0.2],
   ];
   const drawHeat = (progress = 1) => {
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -761,7 +761,7 @@
     new IntersectionObserver(([e], obs) => {
       if (!e.isIntersecting) return;
       obs.disconnect();
-      himg.complete ? playHeat() : himg.addEventListener("load", playHeat, { once: true });
+      !himg || himg.complete ? playHeat() : himg.addEventListener("load", playHeat, { once: true });
     }, { threshold: 0.4 }).observe(stage);
     addEventListener("resize", () => drawHeat(1));
     $$(".heat-toggle button").forEach((b) => b.addEventListener("click", () => {
@@ -932,7 +932,7 @@
   // Eye-tracking : le regard parcourt le visuel
   const gStage = $("#heatStage"), gDot = $("#gazeDot");
   if (gStage && gDot && !reduced) {
-    const PTS = [[30, 26], [44, 30], [42, 51], [36, 56], [22, 74], [78, 75], [74, 72]];
+    const PTS = [[30, 20], [54, 23], [50, 46], [40, 52], [24, 88], [72, 88], [68, 86]];
     let gi = 0, gx = 50, gy = 50, running = false, timer;
     const place = (x, y) => { gDot.style.left = x + "%"; gDot.style.top = y + "%"; };
     const trail = (x, y) => {
