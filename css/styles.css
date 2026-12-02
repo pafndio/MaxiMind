@@ -1498,3 +1498,14 @@ html.lenis,html.lenis body{height:auto}
 .studio-section.demo{padding-bottom:clamp(60px,8vw,100px)}
 .demo .chip-opt.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .heat-art .g3{top:88%}.heat-art .g4{top:88%}
+
+/* Réseaux sociaux du pied de page : nom + icône */
+.footer .socials{flex-direction:column;align-items:flex-start;gap:10px;margin-top:2px}
+.footer .socials a.soc{width:auto;height:auto;border:0;border-radius:0;background:none;display:inline-flex;align-items:center;gap:12px;font-size:.92rem;font-weight:500;color:var(--muted);transition:color .2s}
+.soc-ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink);transition:background .25s,color .25s,border-color .25s}
+.soc-ic svg{width:17px;height:17px}
+.footer .socials a.soc:hover{color:var(--ink)}
+.soc-fb:hover .soc-ic{background:#1877F2;border-color:#1877F2;color:#fff}
+.soc-ig:hover .soc-ic{background:radial-gradient(circle at 30% 110%,#FFD86A 0,#FF7A3D 30%,#E1306C 55%,#8A3AB9 85%);border-color:transparent;color:#fff}
+.soc-li:hover .soc-ic{background:#0A66C2;border-color:#0A66C2;color:#fff}
+.soc-tt:hover .soc-ic{background:#111;border-color:#111;color:#fff;box-shadow:-2px -2px 0 #25F4EE,2px 2px 0 #FE2C55}
