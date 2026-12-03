@@ -1,11 +1,10 @@
 # MaxiMind — site vitrine
 
-Site de l'agence MaxiMind (Dakar) en 4 pages, chacune avec un seul objectif :
+Site de l'agence MaxiMind (Dakar) en 3 pages, chacune avec un seul objectif :
 
 | Page | Fichier | Objectif |
 |---|---|---|
-| Accueil | `index.html` | Impressionner : orbite des créations, roue du portfolio, démonstration Plaire ≠ Vendre |
-| Agence | `agence.html` | Convaincre : expertises animées, eye-tracking, Studio IA, tarifs |
+| Agence (accueil) | `index.html` | Présenter les 6 services, les tarifs, et mener au devis |
 | Académie | `academie.html` | Faire réserver la formation IA du 9 janvier |
 | Contact | `contact.html` | Recevoir le message WhatsApp (besoin prérempli via `?offre=`) |
 HTML, CSS et JavaScript purs, sans dépendance ni étape de build.
@@ -28,7 +27,7 @@ puis allez sur http://localhost:8000.
 ## Structure
 
 ```
-index.html, agence.html, academie.html, contact.html
+index.html, academie.html, contact.html
 css/styles.css      styles, thème « Soleil de Dakar » en fin de fichier (violet #6C4CF5, orange action #FF6B2C, turquoise #00C2A8, jaune #FFC93C, fond #FFFBF5)
 js/main.js          interactions, chaque bloc ne s'active que si sa section est présente
 js/vendor/          GSAP, ScrollTrigger et Lenis (défilement fluide), hébergés localement
